@@ -119,7 +119,7 @@ body.reveal-viewport {
 
 /* The editor animation (static/editor-demo.html), in an iframe that reveal.js loads on arrival.
    No pointer events, so clicks and keys still reach reveal.js. */
-.reveal .editor-demo-frame { position: relative; }
+.reveal .editor-demo-frame { display: block; position: relative; }
 .reveal iframe.editor-demo {
   display: block;
   width: 100%;

@@ -2,6 +2,7 @@ import VersoSlides
 import Verso.Doc.Concrete
 import Verso.Doc.Elab
 import Evidence
+import Animation
 
 open VersoSlides
 open Verso Doc Elab
@@ -34,6 +35,24 @@ Quite soon! This will be the foundation for rapid progress in mathematics in man
 Let's build the foundation well.
 :::
 
+# Autoformalization, 2021 to today
+
+{image "static/images/timeline.svg"}[Autoformalization milestones, 2021 to today]
+
+:::notes
+Adam Topaz's timeline makes the change in scale visible. The later examples include formalizations of existing mathematics, library releases, and claimed new results. A release date marks the public artifact.
+:::
+
+# AIs and formalization in the research loop
+
+{animation "editor-demo.html"}[An editor in which a newly typed claim, that the solution also conserves helicity, is formalized and checked in Lean]
+
+:::notes
+A mock-up, but both theorems are real. Tau Ceti has conservation of energy for Hˢ solutions of the 3D Euler equations ([PR #53002](https://github.com/TauCetiProject/TauCeti/pull/53002)), and conservation of helicity arrived as a separate PR ([PR #53746](https://github.com/TauCetiProject/TauCeti/pull/53746)). The panel shows its statement, `TauCeti.IsEulerHsSolution.integral_inner_eq_of_vorticity_eq`.
+
+The animation restarts each time this slide is shown. The PDF shows one frame, while the proof is being written, linked to this slide in the online deck.
+:::
+
 # Mathematics is about to look very different.
 
 %%%
@@ -51,47 +70,40 @@ There will be:
 * institutes and organizations that provide hosting, tooling, engineering support
   * the [Lean FRO](https://lean-lang.org/fro/), the [Mathlib Initiative](https://mathlib-initiative.org/), [ICARM](https://icarm.io/about/), and [Formal Commons](https://mathlib-initiative.org/roadmap/#d4.-ai-integration)
 
-# AIs and formalization in the research loop
-
-```html
-<div class="editor-demo-frame"><iframe class="editor-demo" data-src="editor-demo.html" data-online-deck="https://kim-em.github.io/Formalization-of-PDEs-at-SLMath-20261207/" tabindex="-1" title="An editor in which a newly typed claim, that the solution also conserves helicity, is formalized and checked in Lean"></iframe></div>
-```
-
-:::notes
-A mock-up, but both theorems are real. Tau Ceti has conservation of energy for Hˢ solutions of the 3D Euler equations ([PR #53002](https://github.com/TauCetiProject/TauCeti/pull/53002)), and conservation of helicity arrived as a separate PR ([PR #53746](https://github.com/TauCetiProject/TauCeti/pull/53746)). The panel shows its statement, `TauCeti.IsEulerHsSolution.integral_inner_eq_of_vorticity_eq`.
-
-The animation restarts each time this slide is shown. The PDF shows one frame, while the proof is being written, linked to this slide in the online deck.
-:::
-
-# Autoformalization, 2021 to today
-
-{image "static/images/timeline.svg"}[Autoformalization milestones, 2021 to today]
-
-:::notes
-Adam Topaz's timeline makes the change in scale visible. The later examples include formalizations of existing mathematics, library releases, and claimed new results. A release date marks the public artifact.
-:::
-
-# Formal Libraries
-
-Libraries are both *efficient* and *essential for understanding*.
-
-The basic point of building a library is to avoid duplication; if theorems X and Y both need lemma Z, we should only prove Z once!
-Our libraries today are far behind the research frontier. Formalization is still _expensive_, because any target theorem usually needs massive prerequisites formalized along the way.
-
-Libraries also solve the problem of trust: how do we know that a formal statement accurately translates a given informal statement?
-Audited public libraries let us build community trust that definitions are correct, and to state theorems in the language provided by trusted libraries.
-
 # Libraries and milestone projects
 
-%%%
-state := "full-figure"
-%%%
-
-:::notes
-Should we copy Adam's 'ibraries and milestone projects' slide?
+:::table +colHeaders +rowHeaders +headerSep
+*
+  *  
+  * A milestone project
+  * A library
+*
+  * Goal
+  * race to a single theorem
+  * build what everyone needs
+*
+  * Definitions
+  * whatever it takes
+  * the right ones, in the right generality
+*
+  * Standards
+  * the team’s own
+  * shared conventions; changes reviewed by maintainers
+*
+  * *Maintenance*
+  * finished/abandoned when the theorem compiles
+  * *never finished:* kept working through every Lean release and refactor
+*
+  * Afterwards
+  * frozen: perfectoid spaces and the Liquid Tensor Experiment are still Lean 3
+  * Mathlib: 2.35M lines, 958 contributors, still growing
 :::
 
-# Today:
+:::class "big-result"
+Libraries of formal mathematics are what make everything else possible.
+:::
+
+# Libraries today:
 
 %%%
 state := "dense"
@@ -99,6 +111,7 @@ state := "dense"
 
 * [Mathlib](https://mathlib.org/)
   * a beautiful human curated library, digesting and perfecting mathematics, and developing formalization expertise
+* [CSLib](https://github.com/leanprover/cslib), [PhysLib](https://github.com/leanprover-community/physlib), [Formal Conjectures](https://github.com/google-deepmind/formal-conjectures), [ArkLib](https://github.com/Verified-zkEVM/ArkLib), [Hex](https://github.com/leanprover/hex), ...
 * [Tau Ceti](https://taucetiproject.org/)
   * looks like Mathlib, but with full use of AI
   * a "universal library", that everyone will depend on

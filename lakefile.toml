@@ -8,7 +8,7 @@ rev = "v4.36.0"
 
 [[lean_lib]]
 name = "Slides"
-roots = ["Slides", "Evidence"]
+roots = ["Slides", "Evidence", "Animation"]
 # VersoSlides recommends ordinary Lean files to preserve docstrings in code blocks.
 allowNonModules = true
 
