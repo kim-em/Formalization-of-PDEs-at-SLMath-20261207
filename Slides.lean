@@ -317,7 +317,7 @@ state := "title"
 
 [Explore Tau Ceti](https://taucetiproject.org/) · [Contribute](https://taucetiproject.org/contribute.html)
 
-See also Adam Topaz’s talk [Building the Formal Commons](https://formal-commons-talk.pages.dev/).
+See also Adam Topaz’s talk [Building the Formal Commons](https://formal-commons-talk.pages.dev/) and Jane Shi’s talk [Bridging the LMFDB and Lean](https://taucetiproject.org/blog/2026-12-06-jane-shis-slides-from-the-fields-institute/).
 
 :::class "event"
 This slide deck was built in Verso: [kim-em/Formalization-of-PDEs-at-SLMath-20261207](https://github.com/kim-em/Formalization-of-PDEs-at-SLMath-20261207)
@@ -360,5 +360,6 @@ state := "references"
 24. Avigad, J., Buzzard, K., Commelin, J., Degenne, R., Morrison, K., Nash, O., Topaz, A.: [How to formalize all of mathematics](https://xenaproject.wordpress.com/2026/10/16/how-to-formalize-all-of-mathematics/)
 25. ICARM: [Formal Commons workshop](https://icarm.io/events/2026/formal-commons/)
 26. Topaz, A.: [Building the Formal Commons](https://formal-commons-talk.pages.dev/). 29 October 2026
+27. Shi, J.: [Bridging the LMFDB and Lean & auto-formalization via Tau Ceti](https://taucetiproject.org/blog/2026-12-06-jane-shis-slides-from-the-fields-institute/). Fields Institute, 16 November 2026
 ::::
 :::::
