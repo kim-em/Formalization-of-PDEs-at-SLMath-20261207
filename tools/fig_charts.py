@@ -219,6 +219,24 @@ FF_S = 1.5
 FF_TOP = 6  # trim the empty band above the first row
 
 
+def _ff_transitive_reduction(edges):
+    """Drop each edge (a, b) for which some other path already leads from a to b."""
+    adj = {}
+    for a, b in edges:
+        adj.setdefault(a, set()).add(b)
+
+    def reachable(a, skip):
+        seen, stack = set(), [x for x in adj.get(a, ()) if (a, x) != skip]
+        while stack:
+            x = stack.pop()
+            if x not in seen:
+                seen.add(x)
+                stack += adj.get(x, ())
+        return seen
+
+    return [e for e in edges if e[1] not in reachable(e[0], e)]
+
+
 def _ff_geom(lib):
     repo, label, col, row = lib
     lines = label.split("\n")
@@ -268,8 +286,11 @@ def frontier_graph():
 
     body = ["<defs>" + marker("ff-arrow", LINE) + marker("ff-arrow-hl", TEAL) + "</defs>",
             f'<g transform="scale({FF_S}) translate(0 {-FF_TOP})" font-size="14" fill="{C_INK}">']
-    body += [edge(a, b, False) for a, b in FF_OTHER_EDGES]
-    body += [edge(a, b, True) for a, b in zip(FF_CHAIN, FF_CHAIN[1:])]
+    # Draw only the transitive reduction: an arrow implied by a longer path is left out.
+    chain = list(zip(FF_CHAIN, FF_CHAIN[1:]))
+    shown = set(_ff_transitive_reduction(FF_OTHER_EDGES + chain))
+    body += [edge(a, b, False) for a, b in FF_OTHER_EDGES if (a, b) in shown]
+    body += [edge(a, b, True) for a, b in chain if (a, b) in shown]
     body += [node(lib) for lib in FF_LIBRARIES]
     body.append("</g>")
     out = svg(int(1160 * FF_S), int((484 - FF_TOP) * FF_S),
