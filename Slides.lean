@@ -204,7 +204,7 @@ Rémy Degenne and Kim Morrison used random samples from pinned revisions. These 
 
 # Where does the inference come from?
 
-* crowdsourcing: anyone can contribute, using a subscription Claude/Codex/Antigravity account (a `--pacing` flag lets you run through any expiring credits at the end of week!) and you can target your favourite topics
+* crowdsourcing: anyone can contribute, using a subscription Claude/Codex/Antigravity account (a `--pace` flag lets you run through any expiring credits at the end of week!) and you can target your favourite topics
 * [big contributors](https://taucetiproject.org/people.html#cum-merges): you know who you are! (some people with lots of tokens)
 * an [Anthropic AI for Science grant](https://taucetiproject.org/blog/2026-10-30-an-anthropic-grant-for-tau-ceti/) ($3m), which the Tau Ceti scientific advisory board is deploying for priority projects
 
