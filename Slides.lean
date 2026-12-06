@@ -193,7 +193,12 @@ Rémy Degenne and Kim Morrison used random samples from pinned revisions. These 
 
 # Governance
 
-* We're run by a [scientific advisory board](https://taucetiproject.org/people.html), consisting of David Roe (MIT), Chris Birkbeck (East Anglia), Kevin Buzzard (Imperial), Leonardo de Moura (Lean FRO), Johan Commelin (Mathlib Initiative).
+* We're run by a [scientific advisory board](https://taucetiproject.org/people.html), consisting of:
+  * David Roe (MIT)
+  * Chris Birkbeck (East Anglia)
+  * Kevin Buzzard (Imperial)
+  * Leonardo de Moura (Lean FRO)
+  * Johan Commelin (Mathlib Initiative)
 * Incubated by the [Lean FRO](https://lean-lang.org/fro/) (which is funding all the CI infrastructure) and the [Mathlib Initiative](https://mathlib-initiative.org/).
 * You can become a roadmap reviewer just by contributing a few new roadmaps, and then asking for permission to approve others' roadmaps: we would love more help here.
 
