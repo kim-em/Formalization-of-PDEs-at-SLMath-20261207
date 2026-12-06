@@ -99,8 +99,6 @@ state := "dense"
 
 # Tau Ceti
 
-We're growing really fast.
-
 ::::hstack
 [{image "static/images/tauceti-growth.png"}[Chart of Tau Ceti's lines of Lean from June 3 to December 5, reaching 14,380,793.]](https://taucetiproject.org/growth.html#loc)
 
@@ -204,11 +202,14 @@ Rémy Degenne and Kim Morrison used random samples from pinned revisions. These 
 
 # Where does the inference come from?
 
-* crowdsourcing: anyone can contribute, using a subscription Claude/Codex/Antigravity account (a `--pace` flag lets you run through any expiring credits at the end of week!) and you can target your favourite topics
+* crowdsourcing: anyone can contribute
+  * use a subscription Claude/Codex/Antigravity account
+  * you can target your favourite topics
+  * a `--pace` flag lets you run through any expiring credits at the end of week
 * [big contributors](https://taucetiproject.org/people.html#cum-merges): you know who you are! (some people with lots of tokens)
 * an [Anthropic AI for Science grant](https://taucetiproject.org/blog/2026-10-30-an-anthropic-grant-for-tau-ceti/) ($3m), which the Tau Ceti scientific advisory board is deploying for priority projects
 
-# Formal Frontier — Libraries build on libraries
+# Formal Frontier — the Mathlib Initiative's formalization project
 
 {image "static/images/frontier-graph.svg"}[Formal Frontier library dependencies on October 29, 2026]
 
@@ -246,7 +247,7 @@ Since July 2025, a funded nonprofit initiative has supported Mathlib with review
 ::::
 
 ::::vstack
-*Formal Commons can use the same model*
+*Formal Commons will use the same model*
 
 A funded organization can sustain the library, engineering, infrastructure, and outreach. Field workshops bring in specialists from across mathematics.
 ::::
@@ -314,7 +315,7 @@ Mathematicians can contribute by deciding what belongs in the library and checki
 state := "title"
 %%%
 
-[Explore Tau Ceti](https://taucetiproject.org/) · [Contribute](https://taucetiproject.org/contribute.html) · [Formal Commons](https://mathlib-initiative.org/roadmap/#d4.-ai-integration)
+[Explore Tau Ceti](https://taucetiproject.org/) · [Contribute](https://taucetiproject.org/contribute.html)
 
 :::class "event"
 This slide deck was built in Verso: [kim-em/Formalization-of-PDEs-at-SLMath-20261207](https://github.com/kim-em/Formalization-of-PDEs-at-SLMath-20261207)
