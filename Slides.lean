@@ -31,26 +31,18 @@ Lean FRO
 Collectively, we're going to formalize all of mathematics.
 
 Quite soon! This will be the foundation for rapid progress in mathematics in many directions.
-
-Let's build the foundation well.
 :::
 
 # Autoformalization, 2021 to today
 
 {image "static/images/timeline.svg"}[Autoformalization milestones, 2021 to today]
 
-:::notes
-Adam Topaz's timeline makes the change in scale visible. The later examples include formalizations of existing mathematics, library releases, and claimed new results. A release date marks the public artifact.
-:::
-
 # AIs and formalization in the research loop
 
 {animation "editor-demo.html"}[An editor in which a newly typed claim, that the solution also conserves helicity, is formalized and checked in Lean]
 
 :::notes
-A mock-up, but both theorems are real. Tau Ceti has conservation of energy for Hˢ solutions of the 3D Euler equations ([PR #53002](https://github.com/TauCetiProject/TauCeti/pull/53002)), and conservation of helicity arrived as a separate PR ([PR #53746](https://github.com/TauCetiProject/TauCeti/pull/53746)). The panel shows its statement, `TauCeti.IsEulerHsSolution.integral_inner_eq_of_vorticity_eq`.
-
-The animation restarts each time this slide is shown. The PDF shows one frame, while the proof is being written, linked to this slide in the online deck.
+A mock-up, but both theorems are real: conservation of energy ([PR #53002](https://github.com/TauCetiProject/TauCeti/pull/53002)) and of helicity ([PR #53746](https://github.com/TauCetiProject/TauCeti/pull/53746)) for Hˢ solutions of the 3D Euler equations.
 :::
 
 # Mathematics is about to look very different.
@@ -163,7 +155,10 @@ Adapted from [Jane Shi, Fields Institute, November 16, 2026](https://taucetiproj
 {image "static/images/tauceti-flow.svg"}[How the pieces of Tau Ceti fit together]
 :::
 
-* [roadmaps](https://taucetiproject.org/structure.html): the mathematical topics we want in the library, and specify the path: major definitions and theorems, prescribe the level of generality, advise on the sources to follow
+* [roadmaps](https://taucetiproject.org/structure.html): the mathematical topics we want in the library, and specify the path
+  * major definitions and theorems
+  * prescribe the level of generality
+  * advise on the sources to follow
 
 # How does Tau Ceti work?
 
@@ -172,6 +167,10 @@ Adapted from [Jane Shi, Fields Institute, November 16, 2026](https://taucetiproj
 :::
 
 * [review rubrics](https://github.com/TauCetiProject/TauCetiReview/tree/main/rubrics): what should the AI reviewers be checking for?
+  * reuse
+  * documentation
+  * generality
+  * ...
 
 # How does Tau Ceti work?
 
@@ -180,7 +179,9 @@ Adapted from [Jane Shi, Fields Institute, November 16, 2026](https://taucetiproj
 :::
 
 * pull requests: can be made by anyone, with any mix of human and AI input
-  * most PRs are just the `tauceti work --loop` agents, but we also have many made by `/goal Formalize X` sessions, and refactoring PRs written by AIs following human instructions
+  * most PRs are just the `tauceti work --loop` agents
+  * we also have many made by `/goal Formalize X` sessions
+  * refactoring PRs written by AIs following human instructions
 
 # How does Tau Ceti work?
 
@@ -188,7 +189,9 @@ Adapted from [Jane Shi, Fields Institute, November 16, 2026](https://taucetiproj
 {image "static/images/tauceti-flow.svg"}[How the pieces of Tau Ceti fit together]
 :::
 
-* automated adversarial review: if the reviews and CI are green, the PR is automatically merged (`tauceti work` runs reviews as well!)
+* automated adversarial review:
+  * if the reviews and CI are green, the PR is automatically merged
+  * `tauceti work` runs reviews as well!
 
 # How does Tau Ceti work?
 
@@ -196,15 +199,9 @@ Adapted from [Jane Shi, Fields Institute, November 16, 2026](https://taucetiproj
 {image "static/images/tauceti-flow.svg"}[How the pieces of Tau Ceti fit together]
 :::
 
-* [custom merge queue](https://github.com/TauCetiProject/TauCetiWorker/blob/main/docs/queue/controller.md): supporting 100s of PRs an hour, with AI repair and conflict resolution
-
-# How does Tau Ceti work?
-
-:::class "flow-focus flow-focus-library"
-{image "static/images/tauceti-flow.svg"}[How the pieces of Tau Ceti fit together]
-:::
-
-* documentation, visualization, and post-merge auditing
+* [custom merge queue](https://github.com/TauCetiProject/TauCetiWorker/blob/main/docs/queue/controller.md):
+  * supporting 100s of PRs an hour
+  * AI repair and conflict resolution
 
 # One theorem, from roadmap to merge
 
@@ -228,9 +225,7 @@ Singular homology of the classifying space computes group homology: Hₙ(BG; k) 
 :::::
 
 :::notes
-Adam Topaz uses this example to show how a high-level roadmap becomes a specific contribution. Milnor's classifying space lets us compare singular homology to group homology with trivial coefficients. The PR follows Brown's _Cohomology of Groups_, §II.4.
-
-Two people ran the initial AI reviews, one with Codex and one with Claude. On one API design thread the author’s agent made the simplex-lifting result public and contested two other proposed changes. All ten rubrics approved the final revision. Staging passed and the PR landed about ten hours after it opened.
+Following Brown, _Cohomology of Groups_, §II.4.
 
 [Original roadmap, item 17](https://github.com/TauCetiProject/TauCetiRoadmap/blob/62bd4f95f6af72f9cc55b659bdf7c0b137399bdb/TauCetiRoadmap/ClassifyingSpaces/README.md#L238-L243) · [PR #20480](https://github.com/TauCetiProject/TauCeti/pull/20480) · [Adam's slide](https://formal-commons-talk.pages.dev/#/step-25)
 
@@ -246,7 +241,9 @@ Two people ran the initial AI reviews, one with Codex and one with Claude. On on
 :::
 
 :::notes
-Rémy Degenne and Kim Morrison used random samples from pinned revisions. These are AI-judge flag rates with 95% intervals. They describe local properties of the sampled code. Agreement with expert human judges remains an open question.
+Agreement with expert human judges remains an open question.
+
+Reproducibility: a blind rerun agrees on 98% of theorems; two judge models (Claude Opus and Sonnet) correlate at 0.86 on 1,600 shared targets. On planted bugs, the judges caught all 16 one-line changes and 5 of 7 deliberately narrowed definitions.
 :::
 
 # So many technical details...
@@ -264,11 +261,12 @@ Rémy Degenne and Kim Morrison used random samples from pinned revisions. These 
 # Governance
 
 * We're run by a [scientific advisory board](https://taucetiproject.org/people.html), consisting of:
-  * David Roe (MIT)
   * Chris Birkbeck (East Anglia)
   * Kevin Buzzard (Imperial)
-  * Leonardo de Moura (Lean FRO)
   * Johan Commelin (Mathlib Initiative)
+  * Leonardo de Moura (Lean FRO)
+  * Kim Morrison (Lean FRO)
+  * David Roe (MIT)
 * Incubated by the [Lean FRO](https://lean-lang.org/fro/) (which is funding all the CI infrastructure) and the [Mathlib Initiative](https://mathlib-initiative.org/).
 * You can become a roadmap reviewer just by contributing a few new roadmaps, and then asking for permission to approve others' roadmaps: we would love more help here.
 
@@ -280,14 +278,16 @@ Rémy Degenne and Kim Morrison used random samples from pinned revisions. These 
   * a `--pace` flag lets you run through any expiring credits at the end of week
 * [big contributors](https://taucetiproject.org/people.html#cum-merges): you know who you are! (some people with lots of tokens)
 * an [Anthropic AI for Science grant](https://taucetiproject.org/blog/2026-10-30-an-anthropic-grant-for-tau-ceti/) ($3m), which the Tau Ceti scientific advisory board is deploying for priority projects
-* what does a review cost? One review runs ten rubrics, one model call each: [5 minutes and $3.44](https://github.com/TauCetiProject/TauCeti/pull/34785) (Jane Shi's measurement)
+* what does it cost?
+  * at API pricing, review takes on the order of [5 minutes and $3](https://github.com/TauCetiProject/TauCeti/pull/34785)
+  * we're looking at < $0.05 per merged line of code, accounting for all costs (and inference is getting cheaper)
 
 # Formal Frontier — the Mathlib Initiative's formalization project
 
 {image "static/images/frontier-graph.svg"}[Formal Frontier library dependencies on October 29, 2026]
 
 :::footer
-October 29, 2026. An arrow points from a pinned dependency to the library that uses it. Teal traces eight libraries. Eleven libraries with only Mathlib dependencies are omitted.
+October 29, 2026.
 :::
 
 # What next?
@@ -298,17 +298,9 @@ backgroundColor := "#0073A3"
 
 [Formal Commons](https://icarm.io/events/2026/formal-commons/)
 
-:::notes
-start talking about [Formal Commons](https://icarm.io/events/2026/formal-commons/)
-:::
-
 # How the Formal Commons works
 
 {image "static/images/fc-workflow.svg"}[How the Formal Commons works]
-
-:::notes
-The field workshops start with mathematicians, who map out a subject's key sources, constructions, and results. Field guides give agents a specification for building theory libraries. The direction of the arrows at right is the movement of reusable mathematics upstream. Dependencies run the other way: all the libraries build on Mathlib. Mathlib maintainers retain discretion over what they accept. The Formal Commons is intended to maintain these libraries continuously.
-:::
 
 # Governance
 
@@ -330,22 +322,12 @@ A funded organization can sustain the library, engineering, infrastructure, and 
 [Mathlib Initiative](https://mathlib-initiative.org/) · [Formal Commons workshop](https://icarm.io/events/2026/formal-commons/)
 :::
 
-:::notes
-The governance model is a proposal. Supporting a library takes sustained staff and infrastructure as well as contributors. The workshops are a route for researchers beyond the formal mathematics community to help shape the library.
-:::
-
 # It has already started
 
 {image "static/images/fc-pilots.svg"}[It has already started]
 
 :::class "big-result"
 Formal Commons draws on the work of both projects.
-:::
-
-:::notes
-Formal Frontier has a pipeline from sources to theory libraries that build on one another. Tau Ceti brings a coherent library, human-curated roadmaps, and public review rubrics. The next step is to bring in more specialists to choose what to formalize, review the mathematical content, and govern the result.
-
-[ICARM workshop description](https://icarm.io/events/2026/formal-commons/) · [Mathlib Initiative roadmap](https://mathlib-initiative.org/roadmap/#d4.-ai-integration)
 :::
 
 # The long term
@@ -357,10 +339,6 @@ Formal Frontier has a pipeline from sources to theory libraries that build on on
 
 :::class "big-result"
 A comprehensive library mathematicians own and can build on.
-:::
-
-:::notes
-The objective is a coherent library that keeps working after the initial wave of formalization. As material matures, it can move into the Formal Commons core or into Mathlib. Maintenance includes keeping up with new mathematics as well as with software releases.
 :::
 
 # What you can do now
@@ -376,10 +354,6 @@ Support library building in formal mathematics.
 
 :::class "key-box"
 This takes coordination among researchers, institutes, companies, and funders.
-:::
-
-:::notes
-Mathematicians can contribute by deciding what belongs in the library and checking whether existing formalizations capture the intended mathematics. See the [ICARM Formal Commons workshop](https://icarm.io/events/2026/formal-commons/) for an example of how these conversations start.
 :::
 
 # Thank you
