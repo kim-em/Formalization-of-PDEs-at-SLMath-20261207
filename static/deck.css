@@ -111,3 +111,8 @@ body.reveal-viewport {
 .reveal .slides > section[data-state="title"]::before {
   margin: calc(1.2em + 20px - var(--top)) 0 calc(0.8em + 20px);
 }
+
+/* References: `state := "references"`, two columns of small numbered entries. */
+.reveal .slides > section[data-state="references"] .r-hstack { align-items: flex-start; }
+.reveal .slides > section[data-state="references"] ol { font-size: 0.6em; line-height: 1.35; }
+.reveal .slides > section[data-state="references"] ol li { margin-bottom: 0.3em; }

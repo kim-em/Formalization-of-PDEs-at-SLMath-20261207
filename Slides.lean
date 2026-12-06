@@ -317,6 +317,48 @@ state := "title"
 
 [Explore Tau Ceti](https://taucetiproject.org/) · [Contribute](https://taucetiproject.org/contribute.html)
 
+See also Adam Topaz’s talk [Building the Formal Commons](https://formal-commons-talk.pages.dev/).
+
 :::class "event"
 This slide deck was built in Verso: [kim-em/Formalization-of-PDEs-at-SLMath-20261207](https://github.com/kim-em/Formalization-of-PDEs-at-SLMath-20261207)
 :::
+
+# References
+
+%%%
+state := "references"
+%%%
+
+:::::hstack
+::::vstack
+1. OpenAI: [GPT-f in Lean](https://github.com/jesse-michael-han/lean-gptf)
+2. OpenAI: [Solving (some) formal math olympiad problems](https://openai.com/index/formal-math/)
+3. Wu, Y., Jiang, A.Q., Li, W., Rabe, M.N., Staats, C., Jamnik, M., Szegedy, C.: [Autoformalization with large language models](https://arxiv.org/abs/2205.12615)
+4. Morrison, K.: [Sagredo](https://www.youtube.com/watch?v=CEwRMT0GpKo)
+5. Google DeepMind: [AI achieves silver-medal standard solving International Mathematical Olympiad problems](https://deepmind.google/blog/ai-solves-imo-problems-at-silver-medal-level/)
+6. Morph Labs: [De Bruijn’s abc result](https://github.com/ghostofpokemon/lean-abc-true-almost-always)
+7. Harmonic: [Aristotle’s IMO 2025 solutions](https://github.com/harmonic-ai/IMO2025)
+8. Math Inc.: [Introducing Gauss](https://www.math.inc/gauss)
+9. Math Inc.: [Sphere packing in dimension 8](https://github.com/math-inc/Sphere-Packing-Lean)
+10. Buzzard, K.: [Human mathematicians are being outcounterexampled](https://xenaproject.wordpress.com/2026/07/20/human-mathematicians-are-being-outcounterexampled/)
+11. [PutnamBench leaderboard](https://trishullab.github.io/PutnamBench/leaderboard)
+12. Anthropic: [Formalizing Fermat’s Last Theorem](https://www.anthropic.com/research/formalizing-fermats-last-theorem)
+13. Axiom: [Formalizing the Enormous Theorem](https://axiommath.ai/research/the-enormous-theorem-formalized/)
+::::
+
+::::vstack
+14. Axiom: [The Stacks Project formalized](https://axiommath.ai/research/the-stacks-project-formalized/)
+15. Alpöge, L.: [RH and Dirichlet GRH](https://alpo.ge/remark.pdf)
+16. Anthropic: [VP ≠ VNP](https://github.com/anthropics/formal-math/tree/vp-vnp/vp-vnp)
+17. OpenAI: [Matrix multiplication exponent ω = 9/4](https://github.com/openai/math/blob/main/lean/docs/107.md)
+18. Google DeepMind: [Formal Papers](https://github.com/google-deepmind/formal-papers)
+19. OpenAI: [¬SPC₄](https://github.com/openai/math/blob/main/lean/docs/381.md)
+20. The mathlib Community: [The Lean mathematical library](https://mathlib.org/). CPP 2020
+21. The Tau Ceti Project: [Tau Ceti](https://taucetiproject.org/)
+22. Mathlib Initiative: [Formal Frontier](https://github.com/FormalFrontier)
+23. Degenne, R., Morrison, K.: [lean-quality-indicators](https://github.com/RemyDegenne/lean-quality-indicators)
+24. Avigad, J., Buzzard, K., Commelin, J., Degenne, R., Morrison, K., Nash, O., Topaz, A.: [How to formalize all of mathematics](https://xenaproject.wordpress.com/2026/10/16/how-to-formalize-all-of-mathematics/)
+25. ICARM: [Formal Commons workshop](https://icarm.io/events/2026/formal-commons/)
+26. Topaz, A.: [Building the Formal Commons](https://formal-commons-talk.pages.dev/). 29 October 2026
+::::
+:::::
