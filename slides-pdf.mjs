@@ -139,7 +139,7 @@ async function exportPdf(output = destination) {
     const slidesToPrint = await evaluate(`(async () => {
       const style = document.createElement('style');
       style.textContent = ${JSON.stringify(`
-        @page { size: ${width}px ${height}px; margin: 0; }
+        @page { size: 13.333in 7.5in; margin: 0; }
         html, body { width: ${width}px; height: ${height}px; }
         * { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
         .reveal .controls, .reveal .progress { display: none !important; }
@@ -159,8 +159,11 @@ async function exportPdf(output = destination) {
         await Promise.all([...slide.querySelectorAll('img')].map(image => image.decode()));
         await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
       })(${JSON.stringify(position)})`);
+      // Lay out at the deck's size (1920x1080 CSS px), but print on a standard 16:9
+      // widescreen page (13.333in x 7.5in, the PowerPoint default) by scaling down.
       const pdf = await cdp.send('Page.printToPDF', {
         printBackground: true, displayHeaderFooter: false, preferCSSPageSize: true,
+        scale: (13.333 * 96) / width,
       });
       const page = join(staging, `${index + 1}.pdf`);
       await writeFile(page, Buffer.from(pdf.data, 'base64'));

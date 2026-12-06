@@ -27,6 +27,13 @@ def figures : List (String × String × String) := [
   ("fc-pilots.svg", "It has already started", "fig-large")
 ]
 
+/-- The reference stylesheets size everything in viewport units, so their slides fill the
+window. This deck keeps a fixed 16:9 aspect ratio instead: `static/deck.css` makes the page body
+a letterboxed 16:9 size container, and here the viewport units become container units relative
+to it. In the PDF export the window is exactly 1920×1080, so nothing changes there. -/
+def fixedAspect (css : String) : String :=
+  (css.replace "vh" "cqh").replace "vw" "cqw"
+
 def copyDir (src dst : System.FilePath) : IO Unit := do
   IO.FS.createDirAll dst
   for entry in ← src.readDir do
@@ -40,7 +47,7 @@ def main : IO UInt32 := do
   }
   let rc ← slidesMain (config := config) (doc := %doc Slides)
   if rc != 0 then return rc
-  for file in ["layout.css", "deck.css", "lean-logo.png", "lean-logo-large.png"] do
+  for file in ["deck.css", "lean-logo.png", "lean-logo-large.png"] do
     let bytes ← IO.FS.readBinFile (System.FilePath.mk "static" / file)
     IO.FS.writeBinFile (config.outputDir / file) bytes
   -- The deck stylesheet, served with its font locally.
@@ -48,7 +55,8 @@ def main : IO UInt32 := do
   let css := css.replace
     "https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@300;400;500;600;700&display=swap"
     "fonts/source-sans-3.css"
-  IO.FS.writeFile (config.outputDir / "custom.css") css
+  IO.FS.writeFile (config.outputDir / "custom.css") (fixedAspect css)
+  IO.FS.writeFile (config.outputDir / "layout.css") (fixedAspect (← IO.FS.readFile "static/layout.css"))
   copyDir "static/fonts" (config.outputDir / "fonts")
   copyDir "static/images/evidence" (config.outputDir / "images" / "evidence")
   let htmlPath := config.outputDir / "index.html"

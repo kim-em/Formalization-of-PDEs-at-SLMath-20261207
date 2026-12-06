@@ -1,6 +1,17 @@
 /* Additions to the reference stylesheets (custom.css and layout.css, copied verbatim from
    Joachim Breitner's lean-trust-uni-freiburg deck). Keep this file small. */
 
+/* Fixed 16:9 slides, letterboxed in any window (see `fixedAspect` in Main.lean). */
+html.reveal-full-page { background: #000000; }
+body.reveal-viewport {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: min(100vw, calc(100vh * 16 / 9));
+  height: min(100vh, calc(100vw * 9 / 16));
+  container-type: size;
+}
+
 /* Code: Menlo is derived from DejaVu Sans Mono, bundled for machines without Menlo. */
 @font-face {
   font-family: 'DejaVu Sans Mono';
@@ -54,7 +65,7 @@
   display: block;
   width: 100%;
   max-width: none;
-  max-height: 50vh;
+  max-height: 50cqh;
   margin: 0;
   object-fit: contain;
 }
@@ -71,7 +82,7 @@
 
 /* An image beside text in an hstack takes the larger share and fills it. */
 .reveal .r-hstack > p:has(> img) { flex: 1.6; margin: 0; }
-.reveal .r-hstack > p > img { display: block; width: 100%; height: auto; max-width: 100%; max-height: 70vh; margin: 0; }
+.reveal .r-hstack > p > img { display: block; width: 100%; height: auto; max-width: 100%; max-height: 70cqh; margin: 0; object-fit: contain; object-position: left top; }
 
 /* Blockquotes hold short prompts here (e.g. `/goal ...`): larger than body text. */
 .reveal blockquote p { font-size: 1.2em; }
