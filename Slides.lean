@@ -128,7 +128,7 @@ or use `tauceti work --loop --roadmap-only HeegaardFloer` to work on a [particul
 * [review rubrics](https://github.com/TauCetiProject/TauCetiReview/tree/main/rubrics): what should the AI reviewers be checking for?
 * pull requests: can be made by anyone, with any mix of human and AI input
   * most PRs are just the `tauceti work --loop` agents, but we also have many made by `/goal Formalize X` sessions, and refactoring PRs written by AIs following human instructions
-* automated adversarial review: if the reviews and CI are green, the PR is automatically merged (`tauceti work` runs reviews as well!) 
+* automated adversarial review: if the reviews and CI are green, the PR is automatically merged (`tauceti work` runs reviews as well!)
 * [custom merge queue](https://github.com/TauCetiProject/TauCetiWorker/blob/main/docs/queue/controller.md): supporting 100s of PRs an hour, with AI repair and conflict resolution
 * documentation, visualization, and post-merge auditing
 
@@ -140,20 +140,16 @@ Hₙ(BG; k) ≅ Hₙ(G; k)
 
 :::::hstack
 ::::vstack
-*Roadmap to PR*
-
 1. The {evidence "roadmap" "https://github.com/TauCetiProject/TauCetiRoadmap/blob/62bd4f95f6af72f9cc55b659bdf7c0b137399bdb/TauCetiRoadmap/ClassifyingSpaces/README.md#stage-4-group-homology-and-cohomology"}[roadmap] asks for group homology via BG.
-2. A reviewer's {evidence "warsaw-circle" "https://github.com/TauCetiProject/TauCetiRoadmap/pull/437#pullrequestreview-5280459829"}[Warsaw circle] catches a missing CW hypothesis.
+2. A reviewer's {evidence "warsaw-circle" "https://github.com/TauCetiProject/TauCetiRoadmap/pull/437#pullrequestreview-5280459829"}[Warsaw circle] example catches a missing CW hypothesis.
 3. Claude opens {evidence "implementation" "https://github.com/TauCetiProject/TauCeti/pull/20480"}[PR #20480]: 758 lines, following Brown.
 ::::
 
 ::::vstack
-*Review to merge*
-
-1. {evidence "codex-review" "https://github.com/TauCetiProject/TauCeti/pull/20480#issuecomment-6374918040"}[Codex] and {evidence "claude-review" "https://github.com/TauCetiProject/TauCeti/pull/20480#issuecomment-6374956629"}[Claude] reviews request changes.
-2. The author agent {evidence "fix-and-contests" "https://github.com/TauCetiProject/TauCeti/pull/20480#discussion_r4364407807"}[fixes one, contests two].
-3. {evidence "approval" "https://github.com/TauCetiProject/TauCeti/pull/20480#issuecomment-6376786167"}[All ten rubrics approve]; {evidence "merge" "https://github.com/TauCetiProject/TauCeti/pull/20480#issuecomment-6380565222"}[merged] ten hours after opening.
-4. The {evidence "declaration" "https://github.com/TauCetiProject/TauCeti/blob/e37f123426b241675bca4daac8be3e7e2deb8c8e/TauCeti/AlgebraicTopology/ClassifyingSpace/Homology.lean#L49-L60"}[Lean declaration] uses Mathlib’s group homology.
+4. {evidence "codex-review" "https://github.com/TauCetiProject/TauCeti/pull/20480#issuecomment-6374918040"}[Codex] and {evidence "claude-review" "https://github.com/TauCetiProject/TauCeti/pull/20480#issuecomment-6374956629"}[Claude] reviews request changes.
+5. The author agent {evidence "fix-and-contests" "https://github.com/TauCetiProject/TauCeti/pull/20480#discussion_r4364407807"}[fixes one, contests two].
+6. {evidence "approval" "https://github.com/TauCetiProject/TauCeti/pull/20480#issuecomment-6376786167"}[All ten rubrics approve]; {evidence "merge" "https://github.com/TauCetiProject/TauCeti/pull/20480#issuecomment-6380565222"}[merged] ten hours after opening.
+7. The {evidence "declaration" "https://github.com/TauCetiProject/TauCeti/blob/e37f123426b241675bca4daac8be3e7e2deb8c8e/TauCeti/AlgebraicTopology/ClassifyingSpace/Homology.lean#L49-L60"}[Lean declaration] uses Mathlib’s group homology.
 ::::
 :::::
 
@@ -200,7 +196,7 @@ Rémy Degenne and Kim Morrison used random samples from pinned revisions. These 
 # Where does the inference come from?
 
 * crowdsourcing: anyone can contribute, using a subscription Claude/Codex/Antigravity account (a `--pacing` flag lets you run through any expiring credits at the end of week!) and you can target your favourite topics
-* [big contributors](https://taucetiproject.org/people.html#cum-merges): you know who you are! (some people with lots of tokens) 
+* [big contributors](https://taucetiproject.org/people.html#cum-merges): you know who you are! (some people with lots of tokens)
 * an [Anthropic AI for Science grant](https://taucetiproject.org/blog/2026-10-30-an-anthropic-grant-for-tau-ceti/) ($3m), which the Tau Ceti scientific advisory board is deploying for priority projects
 
 # Formal Frontier — Libraries build on libraries
