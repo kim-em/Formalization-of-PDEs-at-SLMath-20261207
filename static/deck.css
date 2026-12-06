@@ -92,3 +92,15 @@ body.reveal-viewport {
 
 /* Inline code at the same size as code blocks (the reference has 0.9em, which reads large). */
 .reveal p code, .reveal li code { font-size: 0.76em; }
+
+/* Title and closing slides: the reference paints white over blue with a two-stop
+   linear-gradient, which PDF viewers blend into a visible gradient. Same layout with solid
+   fills: a white top border of the same height, the logo moved up into it. */
+.reveal .slides > section[data-state="title"] {
+  background: var(--lean-blue);
+  border-top: var(--top) solid #ffffff;
+  box-sizing: border-box;
+}
+.reveal .slides > section[data-state="title"]::before {
+  margin: calc(1.2em + 20px - var(--top)) 0 calc(0.8em + 20px);
+}
