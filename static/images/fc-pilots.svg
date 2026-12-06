@@ -2,19 +2,19 @@
 <rect x="1080" y="22" width="710" height="262" rx="10" fill="none" stroke="#0891b2" stroke-width="2.5" stroke-dasharray="10 7"/>
 <text x="1435.0" y="68" font-size="28" font-weight="400" fill="#1e293b" text-anchor="middle">Interdependent theory libraries</text>
 <rect x="1115.0" y="98" width="160" height="58" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
-<text x="1195.0" y="137.0" font-size="26" font-weight="400" fill="#1e293b" text-anchor="middle">Library</text>
+<text x="1195.0" y="137.0" font-size="24" font-weight="400" fill="#1e293b" text-anchor="middle">Sobolev</text>
 <rect x="1355.0" y="98" width="160" height="58" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
-<text x="1435.0" y="137.0" font-size="26" font-weight="400" fill="#1e293b" text-anchor="middle">Library</text>
+<text x="1435.0" y="137.0" font-size="24" font-weight="400" fill="#1e293b" text-anchor="middle">Elliptic PDE</text>
 <rect x="1595.0" y="98" width="160" height="58" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
-<text x="1675.0" y="137.0" font-size="26" font-weight="400" fill="#1e293b" text-anchor="middle">Library</text>
+<text x="1675.0" y="137.0" font-size="24" font-weight="400" fill="#1e293b" text-anchor="middle">Navier–Stokes</text>
 <line x1="1283.0" y1="127.0" x2="1335.0" y2="127.0" stroke="#94a3b8" stroke-width="3"/><polygon points="1347.0,127.0 1335.0,134.2 1335.0,119.8" fill="#94a3b8"/>
 <line x1="1523.0" y1="127.0" x2="1575.0" y2="127.0" stroke="#94a3b8" stroke-width="3"/><polygon points="1587.0,127.0 1575.0,134.2 1575.0,119.8" fill="#94a3b8"/>
 <rect x="1115.0" y="208" width="160" height="58" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
-<text x="1195.0" y="247.0" font-size="26" font-weight="400" fill="#1e293b" text-anchor="middle">Library</text>
+<text x="1195.0" y="247.0" font-size="24" font-weight="400" fill="#1e293b" text-anchor="middle">Semigroups</text>
 <rect x="1355.0" y="208" width="160" height="58" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
-<text x="1435.0" y="247.0" font-size="26" font-weight="400" fill="#1e293b" text-anchor="middle">Library</text>
+<text x="1435.0" y="247.0" font-size="24" font-weight="400" fill="#1e293b" text-anchor="middle">Parabolic PDE</text>
 <rect x="1595.0" y="208" width="160" height="58" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
-<text x="1675.0" y="247.0" font-size="26" font-weight="400" fill="#1e293b" text-anchor="middle">Library</text>
+<text x="1675.0" y="247.0" font-size="24" font-weight="400" fill="#1e293b" text-anchor="middle">Allen–Cahn</text>
 <line x1="1283.0" y1="237.0" x2="1335.0" y2="237.0" stroke="#94a3b8" stroke-width="3"/><polygon points="1347.0,237.0 1335.0,244.2 1335.0,229.8" fill="#94a3b8"/>
 <line x1="1523.0" y1="237.0" x2="1575.0" y2="237.0" stroke="#94a3b8" stroke-width="3"/><polygon points="1587.0,237.0 1575.0,244.2 1575.0,229.8" fill="#94a3b8"/>
 <line x1="1265.0" y1="160" x2="1357.9" y2="199.3" stroke="#94a3b8" stroke-width="3"/><polygon points="1369.0,204 1355.1,206.0 1360.8,192.7" fill="#94a3b8"/>
@@ -32,22 +32,22 @@
 <rect x="1215.0" y="502" width="440" height="92" rx="8" fill="#ffffff" stroke="#1e293b" stroke-width="3.5"/>
 <text x="1435.0" y="544.0" font-size="30" font-weight="700" fill="#1e293b" text-anchor="middle">Mathlib</text>
 <text x="1435.0" y="576.0" font-size="22" font-weight="400" fill="#64748b" text-anchor="middle">Shared foundation</text>
-<rect x="4" y="290.5" width="250" height="104" rx="8" fill="#ffffff" stroke="#a55328" stroke-width="2.5" stroke-dasharray="10 7"/>
-<text x="129.0" y="338.5" font-size="30" font-weight="400" fill="#1e293b" text-anchor="middle">Mathematicians</text>
-<text x="129.0" y="370.5" font-size="22" font-weight="400" fill="#64748b" text-anchor="middle">Field workshops</text>
-<rect x="60.0" y="274.5" width="172.0" height="30" rx="4" fill="#ffffff"/>
-<text x="146.0" y="297.5" font-size="22" font-weight="600" fill="#a55328" text-anchor="middle">PDEs at SLMath</text>
-<line x1="262" y1="342.5" x2="292.0" y2="342.5" stroke="#64748b" stroke-width="3"/><polygon points="306,342.5 292.0,350.9 292.0,334.1" fill="#64748b"/>
-<rect x="314" y="290.5" width="350" height="104" rx="8" fill="#ffffff" stroke="#1e293b" stroke-width="2" stroke-dasharray="10 7"/>
-<text x="489.0" y="338.5" font-size="30" font-weight="400" fill="#1e293b" text-anchor="middle">Field guides</text>
-<text x="489.0" y="370.5" font-size="22" font-weight="400" fill="#64748b" text-anchor="middle">Sources, results, dependencies</text>
-<rect x="415.0" y="274.5" width="227.0" height="30" rx="4" fill="#ffffff"/>
-<text x="528.5" y="297.5" font-size="22" font-weight="600" fill="#1e293b" text-anchor="middle">Tau Ceti’s roadmaps</text>
-<line x1="672" y1="342.5" x2="702.0" y2="342.5" stroke="#64748b" stroke-width="3"/><polygon points="716,342.5 702.0,350.9 702.0,334.1" fill="#64748b"/>
-<rect x="724" y="290.5" width="270" height="104" rx="8" fill="#ffffff" stroke="#0891b2" stroke-width="2.5" stroke-dasharray="10 7"/>
-<text x="859.0" y="352.5" font-size="30" font-weight="400" fill="#1e293b" text-anchor="middle">AI formalization</text>
-<rect x="877.0" y="274.5" width="95.0" height="30" rx="4" fill="#ffffff"/>
-<text x="924.5" y="297.5" font-size="22" font-weight="600" fill="#0891b2" text-anchor="middle">TC + FF</text>
-<line x1="1002" y1="342.5" x2="1193.4" y2="295.3" stroke="#64748b" stroke-width="3"/><polygon points="1207.0,292 1195.4,303.5 1191.4,287.2" fill="#64748b"/>
-<line x1="1002" y1="342.5" x2="1193.4" y2="389.7" stroke="#64748b" stroke-width="3"/><polygon points="1207.0,393.0 1191.4,397.8 1195.4,381.5" fill="#64748b"/>
+<rect x="4" y="214.55172413793105" width="240" height="104" rx="8" fill="#ffffff" stroke="#a55328" stroke-width="2.5" stroke-dasharray="10 7"/>
+<text x="124.0" y="262.55172413793105" font-size="30" font-weight="400" fill="#1e293b" text-anchor="middle">Mathematicians</text>
+<text x="124.0" y="294.55172413793105" font-size="22" font-weight="400" fill="#64748b" text-anchor="middle">Field workshops</text>
+<rect x="50.0" y="198.55172413793105" width="172.0" height="30" rx="4" fill="#ffffff"/>
+<text x="136.0" y="221.55172413793105" font-size="22" font-weight="600" fill="#a55328" text-anchor="middle">PDEs at SLMath</text>
+<line x1="252" y1="266.55172413793105" x2="272.0" y2="266.6" stroke="#64748b" stroke-width="3"/><polygon points="286,266.55172413793105 272.0,275.0 272.0,258.2" fill="#64748b"/>
+<rect x="294" y="214.55172413793105" width="330" height="104" rx="8" fill="#ffffff" stroke="#1e293b" stroke-width="2" stroke-dasharray="10 7"/>
+<text x="459.0" y="262.55172413793105" font-size="30" font-weight="400" fill="#1e293b" text-anchor="middle">Field guides</text>
+<text x="459.0" y="294.55172413793105" font-size="22" font-weight="400" fill="#64748b" text-anchor="middle">Sources, results, dependencies</text>
+<rect x="375.0" y="198.55172413793105" width="227.0" height="30" rx="4" fill="#ffffff"/>
+<text x="488.5" y="221.55172413793105" font-size="22" font-weight="600" fill="#1e293b" text-anchor="middle">Tau Ceti’s roadmaps</text>
+<line x1="632" y1="266.55172413793105" x2="652.0" y2="266.6" stroke="#64748b" stroke-width="3"/><polygon points="666,266.55172413793105 652.0,275.0 652.0,258.2" fill="#64748b"/>
+<rect x="674" y="214.55172413793105" width="240" height="104" rx="8" fill="#ffffff" stroke="#0891b2" stroke-width="2.5" stroke-dasharray="10 7"/>
+<text x="794.0" y="276.55172413793105" font-size="30" font-weight="400" fill="#1e293b" text-anchor="middle">AI formalization</text>
+<rect x="797.0" y="198.55172413793105" width="95.0" height="30" rx="4" fill="#ffffff"/>
+<text x="844.5" y="221.55172413793105" font-size="22" font-weight="600" fill="#0891b2" text-anchor="middle">TC + FF</text>
+<line x1="922" y1="266.55172413793105" x2="1059.2" y2="205.7" stroke="#64748b" stroke-width="3"/><polygon points="1072,200 1062.6,213.4 1055.8,198.0" fill="#64748b"/>
+<line x1="922" y1="266.55172413793105" x2="1194.2" y2="387.3" stroke="#64748b" stroke-width="3"/><polygon points="1207.0,393.0 1190.8,395.0 1197.6,379.6" fill="#64748b"/>
 </svg>

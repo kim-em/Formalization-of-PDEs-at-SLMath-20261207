@@ -55,9 +55,14 @@ def _diagram(pilots):
     LW, LH, LG = 160, 58, 80
     lx0 = cx - (3 * LW + 2 * LG) / 2
     rows = [NY + 76, NY + 76 + LH + 52]
-    for ry in rows:
+    # A plausible slice of a formal PDE ecosystem. Each arrow points from a library to one that
+    # builds on it: Sobolev → Elliptic PDE → Navier–Stokes, Semigroups → Parabolic PDE →
+    # Allen–Cahn, plus Sobolev → Parabolic PDE and Parabolic PDE → Navier–Stokes.
+    names = [["Sobolev", "Elliptic PDE", "Navier–Stokes"],
+             ["Semigroups", "Parabolic PDE", "Allen–Cahn"]]
+    for r, ry in enumerate(rows):
         for c in range(3):
-            out += _node(lx0 + c * (LW + LG), ry, LW, LH, "Library", size=26)
+            out += _node(lx0 + c * (LW + LG), ry, LW, LH, names[r][c], size=24)
         for c in range(2):
             x1 = lx0 + c * (LW + LG) + LW + 8
             out.append(arrow(x1, ry + LH / 2, x1 + LG - 16, ry + LH / 2, color=LINE, sw=3, head=12))
@@ -84,18 +89,19 @@ def _diagram(pilots):
 
     # ── left row: Mathematicians → Field guides → AI formalization → network ──
     BH = 104
-    # "AI formalization" feeds both the library network and the core: two mirror-image diagonal
-    # arrows, one into the bottom edge of the network box, one into the left edge of the core box,
-    # with tips at the same x. The pipeline row is centred between the two tips.
-    src_x = 720 + 4 + 270 + 8
-    tip_x = cx - CW / 2 - 8
-    net = (tip_x, NY + NH + 8)
-    core = (tip_x, cy + CH / 2)
-    src_y = (net[1] + core[1]) / 2
+    # "AI formalization" feeds both the library network and the core: two diagonal arrows into
+    # the left edges of the two boxes, with equal and opposite slopes. The network arrow lands
+    # low on its box's left edge (NET_Y); the pipeline row sits at the height that makes the
+    # slopes match.
+    boxes = [(0, 240, "Mathematicians", "Field workshops"),
+             (290, 330, "Field guides", "Sources, results, dependencies"),
+             (670, 240, "AI formalization", None)]
+    src_x = boxes[-1][0] + 4 + boxes[-1][1] + 8
+    net = (NX - 8, NY + NH - 84)
+    core = (cx - CW / 2 - 8, cy + CH / 2)
+    dn, dc = net[0] - src_x, core[0] - src_x
+    src_y = (net[1] * dc + core[1] * dn) / (dn + dc)
     by = src_y - BH / 2
-    boxes = [(0, 250, "Mathematicians", "Field workshops"),
-             (310, 350, "Field guides", "Sources, results, dependencies"),
-             (720, 270, "AI formalization", None)]
     for i, (bx, bw, label, sub) in enumerate(boxes):
         bx += 4
         if i == 0 and pilots:
