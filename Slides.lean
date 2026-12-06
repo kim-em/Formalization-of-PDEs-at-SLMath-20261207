@@ -1,0 +1,316 @@
+import VersoSlides
+import Verso.Doc.Concrete
+import Verso.Doc.Elab
+import Evidence
+
+open VersoSlides
+open Verso Doc Elab
+
+@[directive]
+public meta def footer : Elab.DirectiveExpanderOf Unit
+  | (), stxs => do
+  let contents ← stxs.mapM elabBlock
+  ``(Block.other (VersoSlides.BlockExt.wrap #[("class", "slide-footer")]) #[$contents,*])
+
+#doc (Slides) "Tau Ceti and Formal Commons" =>
+
+# Tau Ceti and Formal Commons
+
+%%%
+state := "title"
+%%%
+
+:::class "speaker"
+*Kim Morrison*
+:::
+
+Lean FRO
+
+:::notes
+Collectively, we're going to formalize all of mathematics.
+
+Quite soon! This will be the foundation for rapid progress in mathematics in many directions.
+
+Let's build the foundation well.
+:::
+
+# Mathematics is about to look very different.
+
+%%%
+state := "dense"
+%%%
+
+There will be:
+* essentially autonomous AI researchers, delivering astonishing and sometimes inscrutable conjectures, definitions, and theorems.
+  * we'll immediately know that the theorems are *true* because they'll come with Lean proofs
+* individuals and teams working in close collaboration with AIs, both developing new mathematics, and deciphering and understanding AI artefacts
+  * Lean enables rapid pruning of proof attempts
+* mathematicians digesting and understanding and explaining the most important mathematics, enabling *human understanding*
+* collaborations building formal libraries, ensuring that everyone can build on common foundations, in a common language
+  * we shouldn't need the resources of a frontier lab to "formalize all the prerequisites along the way"
+* institutes and organizations that provide hosting, tooling, engineering support
+  * the [Lean FRO](https://lean-lang.org/fro/), the [Mathlib Initiative](https://mathlib-initiative.org/), [ICARM](https://icarm.io/about/), and [Formal Commons](https://mathlib-initiative.org/roadmap/#d4.-ai-integration)
+
+# Autoformalization, 2021 to today
+
+{image "static/images/timeline.svg"}[Autoformalization milestones, 2021 to today]
+
+:::notes
+Adam Topaz's timeline makes the change in scale visible. The later examples include formalizations of existing mathematics, library releases, and claimed new results. A release date marks the public artifact.
+:::
+
+# Formal Libraries
+
+Libraries are both *efficient* and *essential for understanding*.
+
+The basic point of building a library is to avoid duplication; if theorems X and Y both need lemma Z, we should only prove Z once!
+Our libraries today are far behind the research frontier. Formalization is still _expensive_, because any target theorem usually needs massive prerequisites formalized along the way.
+
+Libraries also solve the [problem of trust](https://taucetiproject.org/faq.html#trust): how do we know that a formal statement accurately translates a given informal statement?
+Audited public libraries let us build community trust that definitions are correct, and to state theorems in the language provided by trusted libraries.
+
+# Libraries and milestone projects
+
+%%%
+state := "full-figure"
+%%%
+
+:::notes
+Should we copy Adam's 'ibraries and milestone projects' slide?
+:::
+
+# Today:
+
+%%%
+state := "dense"
+%%%
+
+* [Mathlib](https://mathlib.org/)
+  * a beautiful, human curated library, that aspires to digesting and perfecting mathematics as it is added to the library, and to learn how to best use Lean as formalization tool
+* [Tau Ceti](https://taucetiproject.org/)
+  * structurally similar to Mathlib, with the same layout, the same rules about structure and linters and documentation, but making full use of AI assistance
+  * aspires to be "the universal library", that everyone will depend on
+  * always defers to decisions made in Mathlib, but moves _much_ faster
+* [formal-papers](https://github.com/google-deepmind/formal-papers)
+  * Deepmind's library released over the weekend, built on top of Tau Ceti, and which supports formalization of individual arXiv papers (initial release of 20,000 papers)
+* [Stacks](https://axiommath.ai/research/the-stacks-project-formalized/) and [CFSG](https://axiommath.ai/research/the-enormous-theorem-formalized/)
+  * Axiom's recently released libraries ([CFSG uses Tau Ceti](https://github.com/AxiomMath/CFSG/blob/main/lakefile.toml), [Stacks only uses Mathlib](https://github.com/AxiomMath/Stacks/blob/main/lakefile.toml))
+* [> 150](https://taucetiproject.org/growth.html#dependents) downstream repositories depend on Tau Ceti, expect 1,000s soon.
+
+# Tau Ceti
+
+We're growing really fast.
+
+:::hstack
+{image "static/images/tauceti-growth.png" (class := "img-tall")}[Chart of Tau Ceti's lines of Lean from June 3 to December 5, reaching 14,380,793.]
+
+Today at [14,000,000 lines of code](https://taucetiproject.org/growth.html#loc), 6x the size of Mathlib, and adding "another Mathlib" *every week*. We think we can grow even faster: the backend systems are now whirring along, and we can pour in more inference.
+:::
+
+# [Anyone can contribute](https://taucetiproject.org/contribute.html):
+
+> /goal Please formalize X in Tau Ceti.
+
+is usually enough! Your agent will work out how to read the contribution guides, read the roadmaps, open PRs, and respond to review.
+
+You can also just [run your agent](https://taucetiproject.org/contribute/worker.html) against all of our roadmaps:
+
+```code bash
+uv tool install git+https://github.com/TauCetiProject/TauCetiWorker
+tauceti work --loop
+```
+
+or use `tauceti work --loop --roadmap-only HeegaardFloer` to work on a [particular subject](https://github.com/TauCetiProject/TauCetiRoadmap/tree/main/TauCetiRoadmap/HeegaardFloer).
+
+# How does Tau Ceti work?
+
+* [roadmaps](https://taucetiproject.org/structure.html): the mathematical topics we want in the library, and specify the path: major definitions and theorems, prescribe the level of generality, advise on the sources to follow
+* [review rubrics](https://github.com/TauCetiProject/TauCetiReview/tree/main/rubrics): what should the AI reviewers be checking for?
+* pull requests: can be made by anyone, with any mix of human and AI input
+  * most PRs are just the `tauceti work --loop` agents, but we also have many made by `/goal Formalize X` sessions, and refactoring PRs written by AIs following human instructions
+* automated adversarial review: if the reviews and CI are green, the PR is automatically merged (`tauceti work` runs reviews as well!) 
+* [custom merge queue](https://github.com/TauCetiProject/TauCetiWorker/blob/main/docs/queue/controller.md): supporting 100s of PRs an hour, with AI repair and conflict resolution
+* documentation, visualization, and post-merge auditing
+
+# One theorem, from roadmap to merge
+
+:::class "big-result"
+Hₙ(BG; k) ≅ Hₙ(G; k)
+:::
+
+:::::hstack
+::::vstack
+*Roadmap to PR*
+
+1. The {evidence "roadmap" "https://github.com/TauCetiProject/TauCetiRoadmap/blob/62bd4f95f6af72f9cc55b659bdf7c0b137399bdb/TauCetiRoadmap/ClassifyingSpaces/README.md#stage-4-group-homology-and-cohomology"}[roadmap] asks for group homology via BG.
+2. A reviewer's {evidence "warsaw-circle" "https://github.com/TauCetiProject/TauCetiRoadmap/pull/437#pullrequestreview-5280459829"}[Warsaw circle] catches a missing CW hypothesis.
+3. Claude opens {evidence "implementation" "https://github.com/TauCetiProject/TauCeti/pull/20480"}[PR #20480]: 758 lines, following Brown.
+::::
+
+::::vstack
+*Review to merge*
+
+1. {evidence "codex-review" "https://github.com/TauCetiProject/TauCeti/pull/20480#issuecomment-6374918040"}[Codex] and {evidence "claude-review" "https://github.com/TauCetiProject/TauCeti/pull/20480#issuecomment-6374956629"}[Claude] reviews request changes.
+2. The author agent {evidence "fix-and-contests" "https://github.com/TauCetiProject/TauCeti/pull/20480#discussion_r4364407807"}[fixes one, contests two].
+3. {evidence "approval" "https://github.com/TauCetiProject/TauCeti/pull/20480#issuecomment-6376786167"}[All ten rubrics approve]; {evidence "merge" "https://github.com/TauCetiProject/TauCeti/pull/20480#issuecomment-6380565222"}[merged] ten hours after opening.
+4. The {evidence "declaration" "https://github.com/TauCetiProject/TauCeti/blob/e37f123426b241675bca4daac8be3e7e2deb8c8e/TauCeti/AlgebraicTopology/ClassifyingSpace/Homology.lean#L49-L60"}[Lean declaration] uses Mathlib’s group homology.
+::::
+:::::
+
+:::notes
+Adam Topaz uses this example to show how a high-level roadmap becomes a specific contribution. Milnor's classifying space lets us compare singular homology to group homology with trivial coefficients. The PR follows Brown's _Cohomology of Groups_, §II.4.
+
+Two people ran the initial AI reviews, one with Codex and one with Claude. On one API design thread the author’s agent made the simplex-lifting result public and contested two other proposed changes. All ten rubrics approved the final revision. Staging passed and the PR landed about ten hours after it opened.
+
+[Original roadmap, item 17](https://github.com/TauCetiProject/TauCetiRoadmap/blob/62bd4f95f6af72f9cc55b659bdf7c0b137399bdb/TauCetiRoadmap/ClassifyingSpaces/README.md#L238-L243) · [PR #20480](https://github.com/TauCetiProject/TauCeti/pull/20480) · [Adam's slide](https://formal-commons-talk.pages.dev/#/step-25)
+
+[Codex review](https://github.com/TauCetiProject/TauCeti/pull/20480#issuecomment-6374918040) · [Claude review](https://github.com/TauCetiProject/TauCeti/pull/20480#issuecomment-6374956629) · [Fix and contests](https://github.com/TauCetiProject/TauCeti/pull/20480#discussion_r4364407807) · [Final scoreboard](https://github.com/TauCetiProject/TauCeti/pull/20480#issuecomment-6376786167) · [Merge receipt](https://github.com/TauCetiProject/TauCeti/pull/20480#issuecomment-6380565222)
+:::
+
+# Some quality metrics
+
+{image "static/images/quality-metrics.svg"}[Quality metrics]
+
+:::footer
+[Rémy Degenne and Kim Morrison](https://github.com/RemyDegenne/lean-quality-indicators) used AI judges on random samples from pinned snapshots. Whiskers show 95% intervals. \*Definitions use the Opus 5.5 judge.
+:::
+
+:::notes
+Rémy Degenne and Kim Morrison used random samples from pinned revisions. These are AI-judge flag rates with 95% intervals. They describe local properties of the sampled code. Agreement with expert human judges remains an open question.
+:::
+
+# So many technical details...
+
+* What do roadmaps look like? [How to write new ones?](https://taucetiproject.org/contribute/write-roadmap.html) [AI reviewers for roadmaps](https://taucetiproject.org/contribute/review-roadmaps.html).
+* [Review scoreboards](https://github.com/TauCetiProject/TauCetiReview/blob/main/REVIEWING.md#what-it-does), [claims](https://github.com/TauCetiProject/TauCetiRoadmap#coordinating-work-intentions-and-claims), efficiency (or otherwise!) of rubrics
+* Efficient CI, using [`lake cache`](https://github.com/TauCetiProject/TauCeti/blob/main/docs/cache-infrastructure.md), the [`self-tested` label](https://github.com/TauCetiProject/TauCeti#changing-labels-by-comment)
+* The [`tauceti` worker tool](https://github.com/TauCetiProject/TauCetiWorker#what-a-round-does), with an automated waterfall of repair/review/authoring phases, highly customisable for different inference backends, pacing, targets, and custom prompting.
+* [Multiple forges](https://github.com/TauCetiProject/TauCetiWorker/blob/main/docs/queue/mixed-sources.md) (Github + our own forgejo), to avoid Github API limitations
+* [Merge queue](https://github.com/TauCetiProject/TauCetiWorker/blob/main/docs/queue/controller.md) (staging batches, AI fixes rebase conflicts and build errors)
+* [Security audits](https://github.com/TauCetiProject/TauCeti/blob/main/docs/security-audit.md), and [`main-YYYY-MM-DD` and `v4.X.Y` tagged releases](https://github.com/TauCetiProject/TauCeti/blob/main/docs/toolchain-tags.md)
+* [Progress reporting](https://github.com/TauCetiProject/TauCetiProgress)
+* [Visualization](https://taucetiproject.org/atlas/)
+
+# Governance
+
+* We're run by a [scientific advisory board](https://taucetiproject.org/people.html), consisting of David Roe (MIT), Chris Birkbeck (East Anglia), Kevin Buzzard (Imperial), Leonardo de Moura (Lean FRO), Johan Commelin (Mathlib Initiative).
+* Incubated by the [Lean FRO](https://lean-lang.org/fro/) (which is funding all the CI infrastructure) and the [Mathlib Initiative](https://mathlib-initiative.org/).
+* You can become a roadmap reviewer just by contributing a few new roadmaps, and then asking for permission to approve others' roadmaps: we would love more help here.
+
+# Where does the inference come from?
+
+* crowdsourcing: anyone can contribute, using a subscription Claude/Codex/Antigravity account (a `--pacing` flag lets you run through any expiring credits at the end of week!) and you can target your favourite topics
+* [big contributors](https://taucetiproject.org/people.html#cum-merges): you know who you are! (some people with lots of tokens) 
+* an [Anthropic AI for Science grant](https://taucetiproject.org/blog/2026-10-30-an-anthropic-grant-for-tau-ceti/) ($3m), which the Tau Ceti scientific advisory board is deploying for priority projects
+
+# Formal Frontier — Libraries build on libraries
+
+{image "static/images/frontier-graph.svg"}[Formal Frontier library dependencies on October 29, 2026]
+
+:::footer
+October 29, 2026. An arrow points from a pinned dependency to the library that uses it. Teal traces eight libraries. Eleven libraries with only Mathlib dependencies are omitted.
+:::
+
+# What next?
+
+%%%
+backgroundColor := "#0073A3"
+%%%
+
+[Formal Commons](https://icarm.io/events/2026/formal-commons/)
+
+:::notes
+start talking about [Formal Commons](https://icarm.io/events/2026/formal-commons/)
+:::
+
+# How the Formal Commons works
+
+{image "static/images/fc-workflow.svg"}[How the Formal Commons works]
+
+:::notes
+The field workshops start with mathematicians, who map out a subject's key sources, constructions, and results. Field guides give agents a specification for building theory libraries. The direction of the arrows at right is the movement of reusable mathematics upstream. Dependencies run the other way: all the libraries build on Mathlib. Mathlib maintainers retain discretion over what they accept. The Formal Commons is intended to maintain these libraries continuously.
+:::
+
+# Governance
+
+:::::hstack
+::::vstack
+*Mathlib has the Mathlib Initiative*
+
+Since July 2025, a funded nonprofit initiative has supported Mathlib with review, infrastructure, documentation, and community work.
+::::
+
+::::vstack
+*Formal Commons can use the same model*
+
+A funded organization can sustain the library, engineering, infrastructure, and outreach. Field workshops bring in specialists from across mathematics.
+::::
+:::::
+
+:::footer
+[Mathlib Initiative](https://mathlib-initiative.org/) · [Formal Commons workshop](https://icarm.io/events/2026/formal-commons/)
+:::
+
+:::notes
+The governance model is a proposal. Supporting a library takes sustained staff and infrastructure as well as contributors. The workshops are a route for researchers beyond the formal mathematics community to help shape the library.
+:::
+
+# It has already started
+
+{image "static/images/fc-pilots.svg"}[It has already started]
+
+:::class "big-result"
+Formal Commons draws on the work of both projects.
+:::
+
+:::notes
+Formal Frontier has a pipeline from sources to theory libraries that build on one another. Tau Ceti brings a coherent library, human-curated roadmaps, and public review rubrics. The next step is to bring in more specialists to choose what to formalize, review the mathematical content, and govern the result.
+
+[ICARM workshop description](https://icarm.io/events/2026/formal-commons/) · [Mathlib Initiative roadmap](https://mathlib-initiative.org/roadmap/#d4.-ai-integration)
+:::
+
+# The long term
+
+- *Community ownership.* Mathematicians govern a library open to everyone.
+- *Sustained support.* A funded organization maintains and supports the project.
+- *Continuous maintenance.* Keep pace with Lean and Mathlib releases and improve definitions as the library grows.
+- *Current mathematics.* Make it possible for researchers to add new results as they work.
+
+:::class "big-result"
+A comprehensive library mathematicians own and can build on.
+:::
+
+:::notes
+The objective is a coherent library that keeps working after the initial wave of formalization. As material matures, it can move into the Formal Commons core or into Mathlib. Maintenance includes keeping up with new mathematics as well as with software releases.
+:::
+
+# What you can do now
+
+:::class "big-result"
+Support library building in formal mathematics.
+:::
+
+- *Give library work credit* when you hire, review, or advise.
+- *Bring your field* to a workshop and help map its major sources, results, and constructions.
+- *Check the mathematics* in Lean definitions and theorem statements in your area.
+- *Meet the community* at workshops and on [Lean Zulip](https://leanprover.zulipchat.com/).
+
+:::class "key-box"
+This takes coordination among researchers, institutes, companies, and funders.
+:::
+
+:::notes
+Mathematicians can contribute by deciding what belongs in the library and checking whether existing formalizations capture the intended mathematics. See the [ICARM Formal Commons workshop](https://icarm.io/events/2026/formal-commons/) for an example of how these conversations start.
+:::
+
+# Thank you
+
+%%%
+state := "title"
+%%%
+
+[Explore Tau Ceti](https://taucetiproject.org/) · [Contribute](https://taucetiproject.org/contribute.html) · [Formal Commons](https://mathlib-initiative.org/roadmap/#d4.-ai-integration)
+
+:::class "event"
+This slide deck was built in Verso: [kim-em/Formalization-of-PDEs-at-SLMath-20261207](https://github.com/kim-em/Formalization-of-PDEs-at-SLMath-20261207)
+:::

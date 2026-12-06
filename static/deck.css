@@ -1,0 +1,80 @@
+/* Additions to the reference stylesheets (custom.css and layout.css, copied verbatim from
+   Joachim Breitner's lean-trust-uni-freiburg deck). Keep this file small. */
+
+/* Code: Menlo is derived from DejaVu Sans Mono, bundled for machines without Menlo. */
+@font-face {
+  font-family: 'DejaVu Sans Mono';
+  src: url(fonts/DejaVuSansMono.ttf) format('truetype');
+  font-weight: 400;
+}
+@font-face {
+  font-family: 'DejaVu Sans Mono';
+  src: url(fonts/DejaVuSansMono-Bold.ttf) format('truetype');
+  font-weight: 700;
+}
+.reveal, .reveal section {
+  --verso-code-font-family: 'SF Mono', 'Menlo', 'DejaVu Sans Mono', monospace;
+}
+.reveal pre, .reveal pre code { font-family: var(--verso-code-font-family); }
+
+/* Verso wraps list item text in <p> when the item has sub-bullets; no paragraph gap there. */
+.reveal li > p { margin: 0; font-size: inherit; line-height: inherit; }
+
+/* Ordered lists, as the reference styles unordered ones. */
+.reveal ol {
+  font-size: 0.9em;
+  font-weight: 300;
+  line-height: 1.7;
+  margin: 0;
+  padding-left: 1.2em;
+}
+.reveal ol li { margin-bottom: 0.25em; }
+.reveal .r-hstack > .r-vstack { align-items: stretch; }
+.reveal .r-hstack > .r-vstack > ol,
+.reveal .r-hstack > .r-vstack > ul { display: block; }
+
+/* {evidence}: a link whose screenshot appears on hover or focus (Evidence.lean). */
+.reveal .r-hstack:has(.evidence) { position: relative; }
+.reveal .evidence-crop {
+  position: absolute;
+  z-index: 10;
+  top: 0;
+  width: 48%;
+  background: #ffffff;
+  border: 1px solid var(--border-code);
+  border-radius: 6px;
+  overflow: hidden;
+  visibility: hidden;
+  pointer-events: none;
+}
+/* Show each source over the opposite column. */
+.reveal .r-vstack:first-child .evidence-crop { right: 0; }
+.reveal .r-vstack:last-child .evidence-crop { left: 0; }
+.reveal .evidence-crop img {
+  display: block;
+  width: 100%;
+  max-width: none;
+  max-height: 50vh;
+  margin: 0;
+  object-fit: contain;
+}
+.reveal .evidence:hover > .evidence-crop,
+.reveal .evidence > a:focus + .evidence-crop { visibility: visible; }
+.reveal .evidence > a { text-decoration: underline dotted; text-underline-offset: 0.15em; }
+
+/* Long lists: `state := "dense"` in the slide's metadata. */
+.reveal .slides > section[data-state="dense"] > ul { font-size: 0.8em; line-height: 1.45; }
+.reveal .slides > section[data-state="dense"] > ul li { margin-bottom: 0.15em; }
+
+/* Links on blue section breaks. */
+.reveal section[data-background-color="#0073A3"] a { color: #ffffff; }
+
+/* An image beside text in an hstack takes the larger share and fills it. */
+.reveal .r-hstack > p:has(> img) { flex: 1.6; margin: 0; }
+.reveal .r-hstack > p > img { display: block; width: 100%; height: auto; max-width: 100%; max-height: 70vh; margin: 0; }
+
+/* Blockquotes hold short prompts here (e.g. `/goal ...`): larger than body text. */
+.reveal blockquote p { font-size: 1.2em; }
+
+/* Inline code at the same size as code blocks (the reference has 0.9em, which reads large). */
+.reveal p code, .reveal li code { font-size: 0.76em; }
