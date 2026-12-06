@@ -67,9 +67,12 @@ def _diagram(pilots):
             x1 = lx0 + c * (LW + LG) + LW + 8
             out.append(arrow(x1, ry + LH / 2, x1 + LG - 16, ry + LH / 2, color=LINE, sw=3, head=12))
     # the two diagonal arrows between rows
-    r1b, r2t = rows[0] + LH + 4, rows[1] - 4
-    out.append(arrow(lx0 + LW - 10, r1b, lx0 + LW + LG + 14, r2t, color=LINE, sw=3, head=12))
-    out.append(arrow(lx0 + 2 * LW + LG - 14, r2t, lx0 + 2 * (LW + LG) + 10, r1b, color=LINE, sw=3, head=12))
+    # corner to corner: Sobolev's bottom-right to Parabolic PDE's top-left, and Parabolic PDE's
+    # top-right to Navier–Stokes's bottom-left (a small gap off each corner).
+    g = 5
+    r1b, r2t = rows[0] + LH + g, rows[1] - g
+    out.append(arrow(lx0 + LW + g, r1b, lx0 + LW + LG - g, r2t, color=LINE, sw=3, head=12))
+    out.append(arrow(lx0 + 2 * LW + LG + g, r2t, lx0 + 2 * (LW + LG) - g, r1b, color=LINE, sw=3, head=12))
     if pilots:
         out += _tag(NX + NW, NY, "Formal Frontier", TEAL)
 
