@@ -86,25 +86,27 @@ state := "dense"
 %%%
 
 * [Mathlib](https://mathlib.org/)
-  * a beautiful, human curated library, that aspires to digesting and perfecting mathematics as it is added to the library, and to learn how to best use Lean as formalization tool
+  * a beautiful human curated library, digesting and perfecting mathematics, and developing formalization expertise
 * [Tau Ceti](https://taucetiproject.org/)
-  * structurally similar to Mathlib, with the same layout, the same rules about structure and linters and documentation, but making full use of AI assistance
-  * aspires to be "the universal library", that everyone will depend on
-  * always defers to decisions made in Mathlib, but moves _much_ faster
+  * looks like Mathlib, but with full use of AI
+  * a "universal library", that everyone will depend on
+  * always defers to Mathlib, but _much_ faster
 * [formal-papers](https://github.com/google-deepmind/formal-papers)
-  * Deepmind's library released over the weekend, built on top of Tau Ceti, and which supports formalization of individual arXiv papers (initial release of 20,000 papers)
+  * Deepmind's library released 2 days ago, depends on Tau Ceti, supports formalization of 24,000 arXiv papers
 * [Stacks](https://axiommath.ai/research/the-stacks-project-formalized/) and [CFSG](https://axiommath.ai/research/the-enormous-theorem-formalized/)
-  * Axiom's recently released libraries ([CFSG uses Tau Ceti](https://github.com/AxiomMath/CFSG/blob/main/lakefile.toml), [Stacks only uses Mathlib](https://github.com/AxiomMath/Stacks/blob/main/lakefile.toml))
-* [> 150](https://taucetiproject.org/growth.html#dependents) downstream repositories depend on Tau Ceti, expect 1,000s soon.
+  * Axiom's recent libraries ([CFSG uses Tau Ceti](https://github.com/AxiomMath/CFSG/blob/main/lakefile.toml), [Stacks only uses Mathlib](https://github.com/AxiomMath/Stacks/blob/main/lakefile.toml))
+* [> 150](https://taucetiproject.org/growth.html#dependents) downstream repositories depend on Tau Ceti: expect 1,000s soon.
 
 # Tau Ceti
 
 We're growing really fast.
 
 :::hstack
-{image "static/images/tauceti-growth.png"}[Chart of Tau Ceti's lines of Lean from June 3 to December 5, reaching 14,380,793.]
+[{image "static/images/tauceti-growth.png"}[Chart of Tau Ceti's lines of Lean from June 3 to December 5, reaching 14,380,793.]](https://taucetiproject.org/growth.html#loc)
 
-Today at [14,000,000 lines of code](https://taucetiproject.org/growth.html#loc), 6x the size of Mathlib, and adding "another Mathlib" *every week*. We think we can grow even faster: the backend systems are now whirring along, and we can pour in more inference.
+Today at 14,000,000 lines of code, 6x the size of Mathlib, and adding "another Mathlib" *every week*.
+
+We think we can grow even faster: the backend systems are now whirring along, and we can pour in more inference.
 :::
 
 # [Anyone can contribute](https://taucetiproject.org/contribute.html):
