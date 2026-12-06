@@ -50,11 +50,17 @@ body.reveal-viewport {
   position: absolute;
   z-index: 10;
   top: 0;
-  width: 48%;
-  background: #ffffff;
-  border: 1px solid var(--border-code);
+  /* Cover the whole opposite column (each is 50% - 0.75em wide) and part of the gap. */
+  width: calc(50% + 0.25em);
+  min-height: 100%;
+  box-sizing: border-box;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 0.4em;
+  background: #fbf6f2;
+  border: 3px solid #a55328;
   border-radius: 6px;
-  overflow: hidden;
   visibility: hidden;
   pointer-events: none;
 }
@@ -65,9 +71,10 @@ body.reveal-viewport {
   display: block;
   width: 100%;
   max-width: none;
-  max-height: 50cqh;
+  max-height: 60cqh;
   margin: 0;
   object-fit: contain;
+  border: 1px solid var(--border-code);
 }
 .reveal .evidence:hover > .evidence-crop,
 .reveal .evidence > a:focus + .evidence-crop { visibility: visible; }
