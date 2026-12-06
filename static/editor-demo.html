@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Editor demo: natural in G</title>
+<link rel="stylesheet" href="fonts/source-sans-3.css">
+<style>
+@font-face { font-family: 'DejaVu Sans Mono'; src: url(fonts/DejaVuSansMono.ttf) format('truetype'); font-weight: 400; }
+@font-face { font-family: 'DejaVu Sans Mono'; src: url(fonts/DejaVuSansMono-Bold.ttf) format('truetype'); font-weight: 700; }
+
+html, body { margin: 0; height: 100%; background: #e9edf1; }
+body {
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Source Sans 3', sans-serif;
+  /* Everything below is in em, so the demo scales with this one number. */
+  font-size: min(2vw, 3.3vh);
+}
+
+.demo { position: relative; width: 38em; cursor: default; }
+
+/* The editor window. */
+.window {
+  background: #ffffff;
+  border-radius: 0.45em;
+  box-shadow: 0 0.6em 2em rgba(20, 40, 60, 0.18), 0 0 0 1px rgba(20, 40, 60, 0.08);
+  overflow: visible;
+}
+.titlebar {
+  display: flex; align-items: center; gap: 0.35em;
+  padding: 0.45em 0.7em;
+  background: #f3f4f6; border-bottom: 1px solid #e2e5e9;
+  border-radius: 0.45em 0.45em 0 0;
+  font-size: 0.6em; color: #6b7280;
+}
+.titlebar .dot { width: 0.85em; height: 0.85em; border-radius: 50%; }
+.titlebar .title { margin-left: 1em; }
+.page {
+  padding: 1.1em 1.6em 2.6em;
+  min-height: 7.8em; /* room for the typed line, so the window doesn't grow mid-animation */
+  line-height: 1.75;
+  color: #1f2933;
+}
+.page p { margin: 0 0 0.6em; }
+.page .faded { color: #9aa5b1; }
+.page .thm { font-weight: 600; }
+
+/* The highlighted phrases. Status colours: green = checked, orange = working, blue = statement done. */
+.claim {
+  position: relative;
+  white-space: nowrap;
+  padding: 0.02em 0.18em;
+  margin: 0 -0.18em;
+  border-radius: 0.2em;
+  border: 2px solid transparent;
+  transition: background-color 0.5s, border-color 0.5s;
+}
+.claim.checked { background: rgba(46, 160, 67, 0.12); border-color: rgba(46, 160, 67, 0.75); }
+.claim.working { background: rgba(230, 126, 34, 0.10); border-color: rgba(230, 126, 34, 0.9); }
+.claim.stated  { background: rgba(41, 128, 217, 0.10); border-color: rgba(41, 128, 217, 0.9); }
+
+/* Caret. */
+.caret {
+  display: inline-block; width: 2px; height: 1.15em; margin: 0 -1px;
+  background: #1f2933; vertical-align: -0.2em;
+  animation: blink 1.06s steps(1) infinite;
+}
+.caret.typing { animation: none; }
+@keyframes blink { 50% { opacity: 0; } }
+
+/* Status popup under a claim. */
+.status {
+  position: absolute; left: -0.1em; top: calc(100% + 0.35em);
+  z-index: 5;
+  white-space: nowrap;
+  font-size: 0.68em; line-height: 1.5;
+  padding: 0.35em 0.7em;
+  background: #ffffff; color: #3e4c59;
+  border: 1px solid #d5dbe1; border-radius: 0.35em;
+  box-shadow: 0 0.25em 0.8em rgba(20, 40, 60, 0.12);
+  opacity: 0; transform: translateY(-0.3em);
+  transition: opacity 0.3s, transform 0.3s;
+  pointer-events: none;
+}
+.status.shown { opacity: 1; transform: none; pointer-events: auto; }
+.status .row { display: flex; align-items: center; gap: 0.5em; }
+.status .row.enter { animation: rowin 0.35s ease-out; }
+@keyframes rowin { from { opacity: 0; transform: translateY(-0.25em); } }
+.icon { width: 1em; height: 1em; flex: none; display: inline-flex; align-items: center; justify-content: center; }
+.spinner {
+  width: 0.8em; height: 0.8em; box-sizing: border-box;
+  border: 0.14em solid #d5dbe1; border-top-color: #e67e22; border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+.tick { color: #2ea043; font-weight: 700; }
+.leanlink { color: #2ea043; font-weight: 600; text-decoration: none; cursor: pointer; text-underline-offset: 0.15em; }
+.leanlink:hover, .leanlink.hover { text-decoration: underline; }
+
+/* Fake mouse pointer. */
+.mouse {
+  position: absolute; z-index: 20; left: 0; top: 0;
+  width: 1.1em; height: 1.1em;
+  opacity: 0; pointer-events: none;
+  transition: opacity 0.3s;
+  filter: drop-shadow(0 1px 1px rgba(0,0,0,0.3));
+}
+.mouse.shown { opacity: 1; }
+.mouse svg { width: 100%; height: 100%; transform-origin: 10% 10%; transition: transform 0.12s; }
+.mouse.down svg { transform: scale(0.85); }
+.ripple {
+  position: absolute; z-index: 19; width: 1.6em; height: 1.6em; margin: -0.8em 0 0 -0.8em;
+  border-radius: 50%; border: 2px solid rgba(46, 160, 67, 0.7);
+  animation: ripple 0.5s ease-out forwards; pointer-events: none;
+}
+@keyframes ripple { from { transform: scale(0.2); opacity: 1; } to { transform: scale(1.4); opacity: 0; } }
+
+/* The Lean declaration, opened by the click. */
+.lean {
+  position: relative; margin: 0.8em -1.5em 0 1.5em;
+  z-index: 10;
+  background: #fbfbfc;
+  border: 1px solid #c9d1d9; border-top: 3px solid #2ea043; border-radius: 0.4em;
+  box-shadow: 0 0.8em 2.4em rgba(20, 40, 60, 0.25);
+  opacity: 0; transform: translateY(0.6em) scale(0.98);
+  transition: opacity 0.35s, transform 0.35s;
+  pointer-events: none;
+}
+.lean.shown { opacity: 1; transform: none; pointer-events: auto; }
+.lean .head {
+  display: flex; justify-content: space-between; gap: 1em;
+  padding: 0.4em 0.8em; font-size: 0.55em; color: #57606a;
+  border-bottom: 1px solid #e2e5e9; background: #f3f4f6;
+}
+.lean .head .ok { color: #2ea043; font-weight: 600; }
+.lean pre {
+  margin: 0; padding: 0.7em 0.9em 0.8em;
+  font-family: 'SF Mono', Menlo, 'DejaVu Sans Mono', monospace;
+  font-size: 0.5em; line-height: 1.55; color: #24292f;
+  white-space: pre; overflow: hidden;
+}
+.lean .c { color: #6e7781; }
+.lean .k { color: #cf222e; }
+.lean .a { color: #8250df; }
+.lean .n { color: #0550ae; font-weight: 600; }
+
+/* Inside the deck (an iframe): sit on the slide's white background, no replay hint. */
+html.embedded, html.embedded body { background: transparent; }
+html.embedded .replay { display: none; }
+.still-caption { margin-top: 0.9em; text-align: center; font-size: 0.7em; color: #2980d9; }
+
+.scenario { display: none; }
+.scenario.active { display: block; }
+.lean .fold { color: #6e7781; background: #eef1f4; border-radius: 0.3em; padding: 0 0.4em; }
+
+.replay {
+  position: absolute; right: 0; top: -1.8em;
+  font-size: 0.55em; color: #9aa5b1; user-select: none;
+}
+</style>
+</head>
+<body>
+<div class="demo" id="demo">
+  <div class="scenario" data-name="bg" data-typed=", and this is " data-claim="natural in G">
+  <div class="window">
+    <div class="titlebar">
+      <span class="dot" style="background:#ff5f57"></span>
+      <span class="dot" style="background:#febc2e"></span>
+      <span class="dot" style="background:#28c840"></span>
+      <span class="title">classifying-spaces.tex</span>
+    </div>
+    <div class="page">
+      <p class="faded">Let <i>G</i> be a discrete group and <i>k</i> a commutative ring. Milnor's construction gives a CW complex <i>BG</i> with π₁(<i>BG</i>) = <i>G</i> and contractible universal cover.</p>
+      <p><span class="thm">Theorem 4.2.</span> This <span class="claim checked">gives an isomorphism</span> between singular homology of <i>BG</i>, and group homology of <i>G</i><span class="typed"></span><span class="caret"></span>.</p>
+    </div>
+  </div>
+
+  <div class="lean">
+    <div class="head">
+      <span>TauCeti/AlgebraicTopology/ClassifyingSpace/HomologyFunctor.lean</span>
+      <span class="ok">✓ no errors · no sorry</span>
+    </div>
+<pre><span class="c">/-- **The singular homology of the classifying space is naturally group homology.** The
+isomorphisms `Hₙ(BG; k) ≅ Hₙ(G, k)` of `classifyingSpaceSingularHomologyIsoGroupHomology` form a
+natural isomorphism, as functors of `G : GrpCat`, from the singular homology of Milnor's
+classifying space with coefficients in `k` to group homology with trivial coefficients `k`. -/</span>
+<span class="a">@[expose, simps! hom_app inv_app]</span>
+<span class="k">def</span> <span class="n">classifyingSpaceSingularHomologyNatIsoGroupHomology</span> (k : <span class="k">Type</span> u) [CommRing k] (n : ℕ) :
+    classifyingSpaceFunctor ⋙ BasedTopologicalSpace.toTopPair ⋙ TopPair.proj₁ ⋙
+        singularChains k ⋙ HomologicalComplex.homologyFunctor _ _ n ≅
+      groupHomology.trivialFunctor k k n :=
+  NatIso.ofComponents (<span class="k">fun</span> G ↦ classifyingSpaceSingularHomologyIsoGroupHomology k G n)
+    <span class="k">fun</span> φ ↦ φ.hom.classifyingSpaceSingularHomologyIsoGroupHomology_hom_naturality k n</pre>
+  </div>
+
+  </div>
+  <div class="scenario" data-name="euler" data-typed=", and also " data-claim="conserves helicity">
+  <div class="window">
+    <div class="titlebar">
+      <span class="dot" style="background:#ff5f57"></span>
+      <span class="dot" style="background:#febc2e"></span>
+      <span class="dot" style="background:#28c840"></span>
+      <span class="title">euler-notes.tex</span>
+    </div>
+    <div class="page">
+      <p class="faded">Let <i>s</i> &gt; 5/2 and suppose <i>u</i> ∈ <i>C</i>([0, <i>T</i>]; <i>Hˢ</i>(ℝ³)) solves the incompressible Euler equations <span style="white-space:nowrap">∂<sub>t</sub><i>u</i> + (<i>u</i>·∇)<i>u</i> + ∇<i>p</i> = 0</span>, <span style="white-space:nowrap">div <i>u</i> = 0</span>.</p>
+      <p><span class="thm">Theorem 3.1.</span> Such a solution <span class="claim checked">conserves energy</span><span class="typed"></span><span class="caret"></span>.</p>
+    </div>
+  </div>
+
+  <div class="lean">
+    <div class="head">
+      <span>TauCeti/Analysis/PDE/Incompressible/Helicity.lean</span>
+      <span class="ok">✓ no errors · no sorry</span>
+    </div>
+<pre><span class="c">/-- **Conservation of helicity.** The helicity `∫ ⟪u, ω⟫` of an `Hˢ` solution of the Euler
+equations on `ℝ³`, with vorticity vector `ω t = curl (u t)`, is constant in time:
+`∫ ⟪u t, ω t⟫ = ∫ ⟪u a, ω a⟫` for `t ∈ [a, b]`. -/</span>
+<span class="k">theorem</span> <span class="n">IsEulerHsSolution.integral_inner_eq_of_vorticity_eq</span> (h : IsEulerHsSolution hs a b u p)
+    {ω : ℝ → ℝ³ → ℝ³}
+    (hω : ∀ t ∈ Icc a b, ∀ x v, vorticity (u t) x v = euclideanCrossProduct (ω t x) v)
+    (ht : t ∈ Icc a b) : ∫ x, ⟪u t x, ω t x⟫_ℝ = ∫ x, ⟪u a x, ω a x⟫_ℝ := <span class="k">by</span>
+  obtain ⟨w, w', hw, -, hd, hu, heq⟩ := h.exists_hasDerivWithinAt
+  <span class="fold">⋯ 31 more lines</span></pre>
+  </div>
+  </div>
+
+  <div class="mouse" id="mouse"><svg viewBox="0 0 20 20"><path d="M2 1 L2 16 L6 12.5 L8.6 18.4 L11.2 17.3 L8.6 11.5 L13.6 11.5 Z" fill="#111" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/></svg></div>
+  <div class="replay">click or press R to replay</div>
+</div>
+
+<script>
+// In the deck, this page is an iframe on a slide (see Slides.lean); reveal.js loads it when the
+// slide is shown and unloads it when the slide is left, so the animation starts on arrival.
+const EMBEDDED = window.self !== window.top;
+if (EMBEDDED) document.documentElement.classList.add('embedded');
+
+// Pick the scenario from the URL: editor-demo.html#bg, or #euler (the default).
+const NAME = location.hash.slice(1) || 'euler';
+const scene = document.querySelector(`.scenario[data-name="${NAME}"]`) || document.querySelector('.scenario');
+scene.classList.add('active');
+const TYPED = scene.dataset.typed;
+const CLAIM = scene.dataset.claim;
+
+const demo = document.getElementById('demo');
+const typed = scene.querySelector('.typed');
+const caret = scene.querySelector('.caret');
+const mouse = document.getElementById('mouse');
+const lean = scene.querySelector('.lean');
+
+let run = 0;
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+function el(tag, cls, html) {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (html !== undefined) e.innerHTML = html;
+  return e;
+}
+const SPIN = '<span class="icon"><span class="spinner"></span></span>';
+const TICK = '<span class="icon tick">✓</span>';
+
+function row(icon, text, enter) {
+  return `<div class="row${enter ? ' enter' : ''}">${icon}<span>${text}</span></div>`;
+}
+
+async function typeInto(node, text, id) {
+  for (const ch of text) {
+    if (id !== run) return false;
+    node.textContent += ch;
+    await sleep(55 + Math.random() * 70 + (ch === ' ' ? 40 : 0));
+  }
+  return true;
+}
+
+// Move the fake mouse to the centre-left of `target`, in demo coordinates.
+function moveMouse(target, ms) {
+  const d = demo.getBoundingClientRect(), t = target.getBoundingClientRect();
+  mouse.style.transition = `opacity 0.3s, transform ${ms}ms cubic-bezier(0.45, 0, 0.25, 1)`;
+  mouse.style.transform = `translate(${t.left - d.left + t.width * 0.45}px, ${t.top - d.top + t.height * 0.55}px)`;
+}
+
+async function play() {
+  const id = ++run;
+  const alive = () => id === run;
+
+  // Reset.
+  typed.textContent = '';
+  caret.style.display = '';
+  caret.classList.remove('typing');
+  lean.classList.remove('shown');
+  mouse.classList.remove('shown', 'down');
+  mouse.style.transition = 'none';
+  mouse.style.transform = `translate(${demo.offsetWidth * 0.95}px, ${demo.offsetHeight * 1.1}px)`;
+
+  await sleep(1500); if (!alive()) return;
+
+  // Type ", and this is natural in G".
+  caret.classList.add('typing');
+  if (!await typeInto(typed, TYPED, id)) return;
+  const claim = el('span', 'claim');
+  typed.appendChild(claim);
+  if (!await typeInto(claim, CLAIM, id)) return;
+  caret.classList.remove('typing');
+
+  await sleep(800); if (!alive()) return;
+
+  // Orange: formalizing the statement.
+  const status = el('span', 'status');
+  claim.appendChild(status);
+  claim.classList.add('working');
+  status.innerHTML = row(SPIN, 'formalizing statement…');
+  requestAnimationFrame(() => status.classList.add('shown'));
+
+  await sleep(2600); if (!alive()) return;
+
+  // Blue: statement done, proving.
+  claim.classList.replace('working', 'stated');
+  status.innerHTML = row(TICK, 'statement formalized', true) + row(SPIN, 'writing proof…', true);
+
+  await sleep(3400); if (!alive()) return;
+
+  // Green: checked.
+  claim.classList.replace('stated', 'checked');
+  status.innerHTML = row(TICK, 'statement formalized') +
+    row(TICK, '<a class="leanlink">checked in Lean</a>', true);
+  const link = status.querySelector('.leanlink');
+  link.addEventListener('click', e => { e.stopPropagation(); lean.classList.add('shown'); });
+
+  await sleep(1200); if (!alive()) return;
+
+  // The mouse moves to the link, hovers, clicks.
+  caret.style.display = 'none';
+  mouse.classList.add('shown');
+  await sleep(50);
+  moveMouse(link, 1300);
+  await sleep(1350); if (!alive()) return;
+  link.classList.add('hover');
+  await sleep(550); if (!alive()) return;
+  mouse.classList.add('down');
+  const d = demo.getBoundingClientRect(), t = link.getBoundingClientRect();
+  const r = el('div', 'ripple');
+  r.style.left = `${t.left - d.left + t.width * 0.45}px`;
+  r.style.top = `${t.top - d.top + t.height * 0.55}px`;
+  demo.appendChild(r);
+  setTimeout(() => r.remove(), 600);
+  await sleep(140);
+  mouse.classList.remove('down');
+  lean.classList.add('shown');
+  await sleep(900); if (!alive()) return;
+  link.classList.remove('hover');
+  mouse.classList.remove('shown');
+}
+
+function restart() {
+  typed.textContent = '';
+  play();
+}
+
+// A single frame for the PDF export (slides-pdf.mjs calls this): the statement is formalized and
+// the proof is being written.
+window.showStill = caption => {
+  run++;
+  typed.textContent = TYPED;
+  const claim = el('span', 'claim stated', CLAIM);
+  const status = el('span', 'status shown');
+  status.innerHTML = row(TICK, 'statement formalized') + row(SPIN, 'writing proof…');
+  claim.appendChild(status);
+  typed.appendChild(claim);
+  for (const e of [claim, status]) e.style.transition = 'none';
+  caret.style.display = 'none';
+  mouse.classList.remove('shown');
+  lean.classList.remove('shown');
+  if (caption) scene.querySelector('.window').after(el('div', 'still-caption', caption));
+};
+
+if (!EMBEDDED) {
+  document.addEventListener('keydown', e => { if (e.key === 'r' || e.key === 'R') restart(); });
+  document.addEventListener('click', restart);
+  window.addEventListener('hashchange', () => location.reload());
+}
+play();
+</script>
+</body>
+</html>

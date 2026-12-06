@@ -48,7 +48,7 @@ def main : IO UInt32 := do
   }
   let rc ← slidesMain (config := config) (doc := %doc Slides)
   if rc != 0 then return rc
-  for file in ["deck.css", "lean-logo.png", "lean-logo-large.png"] do
+  for file in ["deck.css", "lean-logo.png", "lean-logo-large.png", "editor-demo.html"] do
     let bytes ← IO.FS.readBinFile (System.FilePath.mk "static" / file)
     IO.FS.writeBinFile (config.outputDir / file) bytes
   -- The deck stylesheet, served with its font locally.

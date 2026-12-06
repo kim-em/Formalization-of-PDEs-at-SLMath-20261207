@@ -51,6 +51,18 @@ There will be:
 * institutes and organizations that provide hosting, tooling, engineering support
   * the [Lean FRO](https://lean-lang.org/fro/), the [Mathlib Initiative](https://mathlib-initiative.org/), [ICARM](https://icarm.io/about/), and [Formal Commons](https://mathlib-initiative.org/roadmap/#d4.-ai-integration)
 
+# AIs and formalization in the research loop
+
+```html
+<div class="editor-demo-frame"><iframe class="editor-demo" data-src="editor-demo.html" data-online-deck="https://kim-em.github.io/Formalization-of-PDEs-at-SLMath-20261207/" tabindex="-1" title="An editor in which a newly typed claim, that the solution also conserves helicity, is formalized and checked in Lean"></iframe></div>
+```
+
+:::notes
+A mock-up, but both theorems are real. Tau Ceti has conservation of energy for Hˢ solutions of the 3D Euler equations ([PR #53002](https://github.com/TauCetiProject/TauCeti/pull/53002)), and conservation of helicity arrived as a separate PR ([PR #53746](https://github.com/TauCetiProject/TauCeti/pull/53746)). The panel shows its statement, `TauCeti.IsEulerHsSolution.integral_inner_eq_of_vorticity_eq`.
+
+The animation restarts each time this slide is shown. The PDF shows one frame, while the proof is being written, linked to this slide in the online deck.
+:::
+
 # Autoformalization, 2021 to today
 
 {image "static/images/timeline.svg"}[Autoformalization milestones, 2021 to today]

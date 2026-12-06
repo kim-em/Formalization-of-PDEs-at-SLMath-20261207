@@ -116,3 +116,14 @@ body.reveal-viewport {
 .reveal .slides > section[data-state="references"] .r-hstack { align-items: flex-start; }
 .reveal .slides > section[data-state="references"] ol { font-size: 0.6em; line-height: 1.35; }
 .reveal .slides > section[data-state="references"] ol li { margin-bottom: 0.3em; }
+
+/* The editor animation (static/editor-demo.html), in an iframe that reveal.js loads on arrival.
+   No pointer events, so clicks and keys still reach reveal.js. */
+.reveal .editor-demo-frame { position: relative; }
+.reveal iframe.editor-demo {
+  display: block;
+  width: 100%;
+  height: 74cqh;
+  border: 0;
+  pointer-events: none;
+}

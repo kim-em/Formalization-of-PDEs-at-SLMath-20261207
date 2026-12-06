@@ -157,6 +157,26 @@ async function exportPdf(output = destination) {
         Reveal.slide(h, v, Number.MAX_SAFE_INTEGER);
         const slide = Reveal.getCurrentSlide();
         await Promise.all([...slide.querySelectorAll('img')].map(image => image.decode()));
+        // Animations in iframes (editor-demo.html) print a single still. If the iframe has
+        // data-online-deck, the still links to this slide in the deck online, over the iframe's
+        // positioned wrapper. Reveal sets the iframe's src when the slide is
+        // shown, so wait for it to load.
+        for (const frame of slide.querySelectorAll('iframe')) {
+          await new Promise(resolve => {
+            const ready = () => frame.contentWindow?.showStill && frame.contentDocument?.readyState === 'complete';
+            const poll = () => ready() ? resolve() : setTimeout(poll, 50);
+            poll();
+          });
+          await frame.contentDocument.fonts.ready;
+          frame.contentWindow.showStill(frame.dataset.onlineDeck ? '▶ Play the animation online' : '');
+          if (frame.dataset.onlineDeck && !frame.nextElementSibling?.classList.contains('pdf-link')) {
+            const link = document.createElement('a');
+            link.className = 'pdf-link';
+            link.href = frame.dataset.onlineDeck + '#/' + h + (v ? '/' + v : '');
+            link.style.cssText = 'position: absolute; inset: 0;';
+            frame.after(link);
+          }
+        }
         await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
       })(${JSON.stringify(position)})`);
       // Lay out at the deck's size (1920x1080 CSS px), but print on a standard 16:9
