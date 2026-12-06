@@ -66,7 +66,7 @@ Libraries are both *efficient* and *essential for understanding*.
 The basic point of building a library is to avoid duplication; if theorems X and Y both need lemma Z, we should only prove Z once!
 Our libraries today are far behind the research frontier. Formalization is still _expensive_, because any target theorem usually needs massive prerequisites formalized along the way.
 
-Libraries also solve the [problem of trust](https://taucetiproject.org/faq.html#trust): how do we know that a formal statement accurately translates a given informal statement?
+Libraries also solve the problem of trust: how do we know that a formal statement accurately translates a given informal statement?
 Audited public libraries let us build community trust that definitions are correct, and to state theorems in the language provided by trusted libraries.
 
 # Libraries and milestone projects
@@ -133,6 +133,14 @@ or use `tauceti work --loop --roadmap-only HeegaardFloer` to work on a [particul
 * automated adversarial review: if the reviews and CI are green, the PR is automatically merged (`tauceti work` runs reviews as well!)
 * [custom merge queue](https://github.com/TauCetiProject/TauCetiWorker/blob/main/docs/queue/controller.md): supporting 100s of PRs an hour, with AI repair and conflict resolution
 * documentation, visualization, and post-merge auditing
+
+# How the pieces fit together
+
+{image "static/images/tauceti-flow.svg"}[How the pieces of Tau Ceti fit together]
+
+:::footer
+Adapted from [Jane Shi, Fields Institute, November 16, 2026](https://taucetiproject.org/blog/2026-12-06-jane-shis-slides-from-the-fields-institute/).
+:::
 
 # One theorem, from roadmap to merge
 
@@ -208,6 +216,7 @@ Rémy Degenne and Kim Morrison used random samples from pinned revisions. These 
   * a `--pace` flag lets you run through any expiring credits at the end of week
 * [big contributors](https://taucetiproject.org/people.html#cum-merges): you know who you are! (some people with lots of tokens)
 * an [Anthropic AI for Science grant](https://taucetiproject.org/blog/2026-10-30-an-anthropic-grant-for-tau-ceti/) ($3m), which the Tau Ceti scientific advisory board is deploying for priority projects
+* what does a review cost? One review runs ten rubrics, one model call each: [5 minutes and $3.44](https://github.com/TauCetiProject/TauCeti/pull/34785) (Jane Shi's measurement)
 
 # Formal Frontier — the Mathlib Initiative's formalization project
 

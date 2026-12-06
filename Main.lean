@@ -23,6 +23,7 @@ def figures : List (String × String × String) := [
   ("timeline.svg", "Autoformalization milestones, 2021 to today", "fig-full"),
   ("quality-metrics.svg", "Quality metrics", "fig-full"),
   ("frontier-graph.svg", "Formal Frontier library dependencies on October 29, 2026", "fig-full"),
+  ("tauceti-flow.svg", "How the pieces of Tau Ceti fit together", "fig-full"),
   ("fc-workflow.svg", "How the Formal Commons works", "fig-full"),
   ("fc-pilots.svg", "It has already started", "fig-large")
 ]
