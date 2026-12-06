@@ -1,29 +1,55 @@
-<svg viewBox="0 0 1800 520" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Humans write the roadmaps and own the review rubrics. An agent writes a PR against a roadmap; CI checks it builds, passes the linters, and has no sorry. Another agent reviews it against the rubrics, requesting changes until it approves. The merge queue lands it in the Tau Ceti library." font-family="'Source Sans 3', 'Helvetica Neue', Arial, sans-serif">
-<rect x="0" y="150" width="220" height="120" rx="10" fill="#fbf6f2" stroke="#a55328" stroke-width="2.5"/>
-<text x="110.0" y="220.0" font-size="28" font-weight="600" fill="#1e293b" text-anchor="middle">Roadmaps</text>
-<rect x="310" y="150" width="310" height="120" rx="10" fill="#eff6ff" stroke="#0073A3" stroke-width="2.5"/>
-<text x="465.0" y="203.0" font-size="28" font-weight="600" fill="#1e293b" text-anchor="middle">Agent writes a PR</text>
-<text x="465.0" y="237.0" font-size="22" font-weight="400" fill="#64748b" text-anchor="middle">CI: build, lint, no sorry</text>
-<rect x="790" y="150" width="250" height="120" rx="10" fill="#eff6ff" stroke="#0073A3" stroke-width="2.5"/>
-<text x="915.0" y="203.0" font-size="28" font-weight="600" fill="#1e293b" text-anchor="middle">Another agent</text>
-<text x="915.0" y="237.0" font-size="28" font-weight="600" fill="#1e293b" text-anchor="middle">reviews</text>
-<rect x="1190" y="150" width="230" height="120" rx="10" fill="#eff6ff" stroke="#0073A3" stroke-width="2.5"/>
-<text x="1305.0" y="220.0" font-size="28" font-weight="600" fill="#1e293b" text-anchor="middle">Merge queue</text>
-<rect x="1510" y="150" width="286" height="120" rx="10" fill="#ffffff" stroke="#1e293b" stroke-width="3"/>
-<text x="1653.0" y="220.0" font-size="28" font-weight="700" fill="#1e293b" text-anchor="middle">Tau Ceti library</text>
-<line x1="228" y1="210.0" x2="288.0" y2="210.0" stroke="#64748b" stroke-width="3"/><polygon points="302,210.0 288.0,218.4 288.0,201.6" fill="#64748b"/>
-<line x1="628" y1="192.0" x2="768.0" y2="192.0" stroke="#64748b" stroke-width="3"/><polygon points="782,192.0 768.0,200.4 768.0,183.6" fill="#64748b"/>
-<line x1="1048" y1="210.0" x2="1168.0" y2="210.0" stroke="#64748b" stroke-width="3"/><polygon points="1182,210.0 1168.0,218.4 1168.0,201.6" fill="#64748b"/>
-<text x="1115.0" y="194.0" font-size="22" font-weight="400" fill="#64748b" text-anchor="middle">approved</text>
-<line x1="1428" y1="210.0" x2="1488.0" y2="210.0" stroke="#64748b" stroke-width="3"/><polygon points="1502,210.0 1488.0,218.4 1488.0,201.6" fill="#64748b"/>
-<line x1="782" y1="228.0" x2="642.0" y2="228.0" stroke="#64748b" stroke-width="3" stroke-dasharray="8 6"/><polygon points="628,228.0 642.0,219.6 642.0,236.4" fill="#64748b"/>
-<text x="705.0" y="260.0" font-size="22" font-weight="400" fill="#64748b" text-anchor="middle">changes</text>
-<text x="705.0" y="284.0" font-size="22" font-weight="400" fill="#64748b" text-anchor="middle">requested</text>
-<rect x="790" y="380" width="250" height="120" rx="10" fill="#fbf6f2" stroke="#a55328" stroke-width="2.5"/>
-<text x="915.0" y="450.0" font-size="28" font-weight="600" fill="#1e293b" text-anchor="middle">Review rubrics</text>
-<line x1="915.0" y1="372" x2="915.0" y2="292.0" stroke="#64748b" stroke-width="3"/><polygon points="915.0,278 923.4,292.0 906.6,292.0" fill="#64748b"/>
-<rect x="0" y="40" width="34" height="34" rx="6" fill="#fbf6f2" stroke="#a55328" stroke-width="2.5"/>
-<text x="48" y="66" font-size="24" font-weight="400" fill="#1e293b" text-anchor="start">owned by humans</text>
-<rect x="300" y="40" width="34" height="34" rx="6" fill="#eff6ff" stroke="#0073A3" stroke-width="2.5"/>
-<text x="348" y="66" font-size="24" font-weight="400" fill="#1e293b" text-anchor="start">done by AI</text>
+<svg viewBox="0 0 1800 350" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Humans write the roadmaps and own the review rubrics. An agent writes a PR against a roadmap; CI checks it builds, passes the linters, and has no sorry. Another agent reviews it against the rubrics, requesting changes until it approves. The merge queue lands it in the Tau Ceti library." font-family="'Source Sans 3', 'Helvetica Neue', Arial, sans-serif">
+<g class="flow-arrow">
+<line x1="228" y1="70.0" x2="288.0" y2="70.0" stroke="#64748b" stroke-width="3"/><polygon points="302,70.0 288.0,78.4 288.0,61.6" fill="#64748b"/>
+</g>
+<g class="flow-arrow">
+<line x1="628" y1="52.0" x2="768.0" y2="52.0" stroke="#64748b" stroke-width="3"/><polygon points="782,52.0 768.0,60.4 768.0,43.6" fill="#64748b"/>
+</g>
+<g class="flow-arrow">
+<line x1="782" y1="88.0" x2="642.0" y2="88.0" stroke="#64748b" stroke-width="3" stroke-dasharray="8 6"/><polygon points="628,88.0 642.0,79.6 642.0,96.4" fill="#64748b"/>
+<text x="705.0" y="120.0" font-size="22" font-weight="400" fill="#64748b" text-anchor="middle">changes</text>
+<text x="705.0" y="144.0" font-size="22" font-weight="400" fill="#64748b" text-anchor="middle">requested</text>
+</g>
+<g class="flow-arrow">
+<line x1="1048" y1="70.0" x2="1168.0" y2="70.0" stroke="#64748b" stroke-width="3"/><polygon points="1182,70.0 1168.0,78.4 1168.0,61.6" fill="#64748b"/>
+<text x="1115.0" y="54.0" font-size="22" font-weight="400" fill="#64748b" text-anchor="middle">approved</text>
+</g>
+<g class="flow-arrow">
+<line x1="1428" y1="70.0" x2="1488.0" y2="70.0" stroke="#64748b" stroke-width="3"/><polygon points="1502,70.0 1488.0,78.4 1488.0,61.6" fill="#64748b"/>
+</g>
+<g class="flow-arrow">
+<line x1="915.0" y1="212" x2="915.0" y2="152.0" stroke="#64748b" stroke-width="3"/><polygon points="915.0,138 923.4,152.0 906.6,152.0" fill="#64748b"/>
+</g>
+<g class="flow-box flow-roadmaps">
+<rect x="0" y="10" width="220" height="120" rx="10" fill="#fbf6f2" stroke="#a55328" stroke-width="2.5"/>
+<text x="110.0" y="80.0" font-size="28" font-weight="600" fill="#1e293b" text-anchor="middle">Roadmaps</text>
+</g>
+<g class="flow-box flow-pr">
+<rect x="310" y="10" width="310" height="120" rx="10" fill="#eff6ff" stroke="#0073A3" stroke-width="2.5"/>
+<text x="465.0" y="63.0" font-size="28" font-weight="600" fill="#1e293b" text-anchor="middle">Agent writes a PR</text>
+<text x="465.0" y="97.0" font-size="22" font-weight="400" fill="#64748b" text-anchor="middle">CI: build, lint, no sorry</text>
+</g>
+<g class="flow-box flow-review">
+<rect x="790" y="10" width="250" height="120" rx="10" fill="#eff6ff" stroke="#0073A3" stroke-width="2.5"/>
+<text x="915.0" y="63.0" font-size="28" font-weight="600" fill="#1e293b" text-anchor="middle">Another agent</text>
+<text x="915.0" y="97.0" font-size="28" font-weight="600" fill="#1e293b" text-anchor="middle">reviews</text>
+</g>
+<g class="flow-box flow-queue">
+<rect x="1190" y="10" width="230" height="120" rx="10" fill="#eff6ff" stroke="#0073A3" stroke-width="2.5"/>
+<text x="1305.0" y="80.0" font-size="28" font-weight="600" fill="#1e293b" text-anchor="middle">Merge queue</text>
+</g>
+<g class="flow-box flow-library">
+<rect x="1510" y="10" width="286" height="120" rx="10" fill="#ffffff" stroke="#1e293b" stroke-width="3"/>
+<text x="1653.0" y="80.0" font-size="28" font-weight="700" fill="#1e293b" text-anchor="middle">Tau Ceti library</text>
+</g>
+<g class="flow-box flow-rubrics">
+<rect x="790" y="220" width="250" height="120" rx="10" fill="#fbf6f2" stroke="#a55328" stroke-width="2.5"/>
+<text x="915.0" y="290.0" font-size="28" font-weight="600" fill="#1e293b" text-anchor="middle">Review rubrics</text>
+</g>
+<g class="flow-legend">
+<rect x="1540" y="242" width="34" height="34" rx="6" fill="#fbf6f2" stroke="#a55328" stroke-width="2.5"/>
+<text x="1588" y="268" font-size="24" font-weight="400" fill="#1e293b" text-anchor="start">owned by humans</text>
+<rect x="1540" y="292" width="34" height="34" rx="6" fill="#eff6ff" stroke="#0073A3" stroke-width="2.5"/>
+<text x="1588" y="318" font-size="24" font-weight="400" fill="#1e293b" text-anchor="start">done by AI</text>
+</g>
 </svg>

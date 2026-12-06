@@ -127,3 +127,27 @@ body.reveal-viewport {
   border: 0;
   pointer-events: none;
 }
+
+/* "How does Tau Ceti work?": the tools/fig_tauceti_flow.py diagram, one box highlighted per
+   slide (`:::class "flow-focus flow-focus-NAME"`). The rest fades back; the highlighted box gets
+   a heavier outline and a soft shadow. Same layout on every slide, so the fade transition
+   between them reads as the highlight moving. */
+.reveal .flow-focus svg .flow-box,
+.reveal .flow-focus svg .flow-arrow { opacity: 0.28; }
+.reveal .flow-focus-roadmaps svg .flow-roadmaps,
+.reveal .flow-focus-rubrics svg .flow-rubrics,
+.reveal .flow-focus-pr svg .flow-pr,
+.reveal .flow-focus-review svg .flow-review,
+.reveal .flow-focus-queue svg .flow-queue,
+.reveal .flow-focus-library svg .flow-library {
+  opacity: 1;
+  filter: drop-shadow(0 6px 14px rgba(15, 23, 42, 0.22));
+}
+.reveal .flow-focus-roadmaps svg .flow-roadmaps rect,
+.reveal .flow-focus-rubrics svg .flow-rubrics rect,
+.reveal .flow-focus-pr svg .flow-pr rect,
+.reveal .flow-focus-review svg .flow-review rect,
+.reveal .flow-focus-queue svg .flow-queue rect,
+.reveal .flow-focus-library svg .flow-library rect { stroke-width: 5; }
+/* The diagram leaves room for the bullet below it. */
+.reveal .flow-focus + ul { margin-top: 0.8em; }

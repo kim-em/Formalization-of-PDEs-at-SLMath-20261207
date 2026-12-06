@@ -151,17 +151,80 @@ or use `tauceti work --loop --roadmap-only HeegaardFloer` to work on a [particul
 
 # How does Tau Ceti work?
 
+{image "static/images/tauceti-flow.svg"}[How the pieces of Tau Ceti fit together]
+
+:::footer
+Adapted from [Jane Shi, Fields Institute, November 16, 2026](https://taucetiproject.org/blog/2026-12-06-jane-shis-slides-from-the-fields-institute/).
+:::
+
+# How does Tau Ceti work?
+
+:::class "flow-focus flow-focus-roadmaps"
+{image "static/images/tauceti-flow.svg"}[How the pieces of Tau Ceti fit together]
+:::
+
 * [roadmaps](https://taucetiproject.org/structure.html): the mathematical topics we want in the library, and specify the path: major definitions and theorems, prescribe the level of generality, advise on the sources to follow
+
+:::footer
+Adapted from [Jane Shi, Fields Institute, November 16, 2026](https://taucetiproject.org/blog/2026-12-06-jane-shis-slides-from-the-fields-institute/).
+:::
+
+# How does Tau Ceti work?
+
+:::class "flow-focus flow-focus-rubrics"
+{image "static/images/tauceti-flow.svg"}[How the pieces of Tau Ceti fit together]
+:::
+
 * [review rubrics](https://github.com/TauCetiProject/TauCetiReview/tree/main/rubrics): what should the AI reviewers be checking for?
+
+:::footer
+Adapted from [Jane Shi, Fields Institute, November 16, 2026](https://taucetiproject.org/blog/2026-12-06-jane-shis-slides-from-the-fields-institute/).
+:::
+
+# How does Tau Ceti work?
+
+:::class "flow-focus flow-focus-pr"
+{image "static/images/tauceti-flow.svg"}[How the pieces of Tau Ceti fit together]
+:::
+
 * pull requests: can be made by anyone, with any mix of human and AI input
   * most PRs are just the `tauceti work --loop` agents, but we also have many made by `/goal Formalize X` sessions, and refactoring PRs written by AIs following human instructions
-* automated adversarial review: if the reviews and CI are green, the PR is automatically merged (`tauceti work` runs reviews as well!)
-* [custom merge queue](https://github.com/TauCetiProject/TauCetiWorker/blob/main/docs/queue/controller.md): supporting 100s of PRs an hour, with AI repair and conflict resolution
-* documentation, visualization, and post-merge auditing
 
-# How the pieces fit together
+:::footer
+Adapted from [Jane Shi, Fields Institute, November 16, 2026](https://taucetiproject.org/blog/2026-12-06-jane-shis-slides-from-the-fields-institute/).
+:::
 
+# How does Tau Ceti work?
+
+:::class "flow-focus flow-focus-review"
 {image "static/images/tauceti-flow.svg"}[How the pieces of Tau Ceti fit together]
+:::
+
+* automated adversarial review: if the reviews and CI are green, the PR is automatically merged (`tauceti work` runs reviews as well!)
+
+:::footer
+Adapted from [Jane Shi, Fields Institute, November 16, 2026](https://taucetiproject.org/blog/2026-12-06-jane-shis-slides-from-the-fields-institute/).
+:::
+
+# How does Tau Ceti work?
+
+:::class "flow-focus flow-focus-queue"
+{image "static/images/tauceti-flow.svg"}[How the pieces of Tau Ceti fit together]
+:::
+
+* [custom merge queue](https://github.com/TauCetiProject/TauCetiWorker/blob/main/docs/queue/controller.md): supporting 100s of PRs an hour, with AI repair and conflict resolution
+
+:::footer
+Adapted from [Jane Shi, Fields Institute, November 16, 2026](https://taucetiproject.org/blog/2026-12-06-jane-shis-slides-from-the-fields-institute/).
+:::
+
+# How does Tau Ceti work?
+
+:::class "flow-focus flow-focus-library"
+{image "static/images/tauceti-flow.svg"}[How the pieces of Tau Ceti fit together]
+:::
+
+* documentation, visualization, and post-merge auditing
 
 :::footer
 Adapted from [Jane Shi, Fields Institute, November 16, 2026](https://taucetiproject.org/blog/2026-12-06-jane-shis-slides-from-the-fields-institute/).
@@ -170,7 +233,7 @@ Adapted from [Jane Shi, Fields Institute, November 16, 2026](https://taucetiproj
 # One theorem, from roadmap to merge
 
 :::class "big-result"
-Hₙ(BG; k) ≅ Hₙ(G; k)
+Singular homology of the classifying space computes group homology: Hₙ(BG; k) ≅ Hₙ(G; k)
 :::
 
 :::::hstack
