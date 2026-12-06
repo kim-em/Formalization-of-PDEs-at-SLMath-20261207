@@ -12,8 +12,9 @@ W, H = 1800, 600
 WORKFLOW_LABEL = ("Mathematicians write field guides at workshops. AI agents use the guides to build "
                   "interdependent theory libraries. Mature material moves into the Formal Commons core, "
                   "and Mathlib maintainers choose what to adopt.")
-PILOTS_LABEL = ("Tau Ceti's roadmaps are a starting point for field guides. Formal Frontier has an AI "
-                "formalization pipeline and interdependent theory libraries. Tau Ceti contributes "
+PILOTS_LABEL = ("The PDEs at SLMath workshop is a first field workshop. "
+                "Tau Ceti's roadmaps are a starting point for field guides. Tau Ceti and Formal Frontier both run AI "
+                "formalization pipelines; Formal Frontier has interdependent theory libraries. Tau Ceti contributes "
                 "experience maintaining a coherent library built on Mathlib.")
 
 DASH = ' stroke-dasharray="10 7"'
@@ -83,22 +84,37 @@ def _diagram(pilots):
 
     # ── left row: Mathematicians → Field guides → AI formalization → network ──
     BH = 104
-    by = NY + NH / 2 - BH / 2
+    # "AI formalization" feeds both the library network and the core: two mirror-image diagonal
+    # arrows, one into the bottom edge of the network box, one into the left edge of the core box,
+    # with tips at the same x. The pipeline row is centred between the two tips.
+    src_x = 720 + 4 + 270 + 8
+    tip_x = cx - CW / 2 - 8
+    net = (tip_x, NY + NH + 8)
+    core = (tip_x, cy + CH / 2)
+    src_y = (net[1] + core[1]) / 2
+    by = src_y - BH / 2
     boxes = [(0, 250, "Mathematicians", "Field workshops"),
              (310, 350, "Field guides", "Sources, results, dependencies"),
              (720, 270, "AI formalization", None)]
     for i, (bx, bw, label, sub) in enumerate(boxes):
         bx += 4
-        if i == 1 and pilots:
+        if i == 0 and pilots:
+            out += _node(bx, by, bw, BH, label, sub=sub, stroke=RUST, sw=2.5, dash=True)
+            out += _tag(bx + bw, by, "PDEs at SLMath", RUST)
+        elif i == 1 and pilots:
             out += _node(bx, by, bw, BH, label, sub=sub, stroke=FC_INK, dash=True)
             out += _tag(bx + bw, by, "Tau Ceti’s roadmaps", FC_INK)
         elif i == 2 and pilots:
             out += _node(bx, by, bw, BH, label, sub=sub, stroke=TEAL, sw=2.5, dash=True)
-            out += _tag(bx + bw, by, "Formal Frontier", TEAL)
+            out += _tag(bx + bw, by, "TC + FF", TEAL)
         else:
             out += _node(bx, by, bw, BH, label, sub=sub)
-        nxt = boxes[i + 1][0] + 4 if i + 1 < len(boxes) else NX
-        out.append(arrow(bx + bw + 8, by + BH / 2, nxt - 8, by + BH / 2, color=MUTED, sw=3, head=14))
+        if i + 1 < len(boxes):
+            out.append(arrow(bx + bw + 8, by + BH / 2, boxes[i + 1][0] + 4 - 8, by + BH / 2,
+                             color=MUTED, sw=3, head=14))
+        else:
+            for tx, ty in (net, core):
+                out.append(arrow(bx + bw + 8, by + BH / 2, tx, ty, color=MUTED, sw=3, head=14))
     return svg(W, H, PILOTS_LABEL if pilots else WORKFLOW_LABEL, out)
 
 
