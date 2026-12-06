@@ -80,9 +80,12 @@ body.reveal-viewport {
 /* Links on blue section breaks. */
 .reveal section[data-background-color="#0073A3"] a { color: #ffffff; }
 
-/* An image beside text in an hstack takes the larger share and fills it. */
-.reveal .r-hstack > p:has(> img) { flex: 1.6; margin: 0; }
-.reveal .r-hstack > p > img { display: block; width: 100%; height: auto; max-width: 100%; max-height: 70cqh; margin: 0; object-fit: contain; object-position: left top; }
+/* An image beside text in an hstack (the Tau Ceti growth chart): as in the original deck,
+   the image is 54% of the slide width (690px of 1280; 1035px of 1920), keeps its own aspect ratio, and the
+   text sits vertically centred beside it. */
+.reveal .r-hstack:has(> p > img) { align-items: center; gap: 60px; }
+.reveal .r-hstack > p:has(> img) { flex: 0 0 57.3%; margin: 0; }  /* 1035px of the 1805px content width */
+.reveal .r-hstack > p > img { display: block; width: 100%; height: auto; max-width: 100%; max-height: none; margin: 0; }
 
 /* Blockquotes hold short prompts here (e.g. `/goal ...`): larger than body text. */
 .reveal blockquote p { font-size: 1.2em; }
