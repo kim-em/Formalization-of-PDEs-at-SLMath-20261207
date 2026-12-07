@@ -393,7 +393,7 @@ Support library building in formal mathematics.
 - *Give library work credit* when you hire, review, or advise.
 - *Bring your field* to a workshop and help map its major sources, results, and constructions.
 - *Check the mathematics* in Lean definitions and theorem statements in your area.
-- *Meet the community* at workshops and on [Lean Zulip](https://leanprover.zulipchat.com/).
+- *Meet the community* at workshops and on [Lean Zulip](https://leanprover.zulipchat.com/), and the [PDEs at SLMath channel](https://leanprover.zulipchat.com/#narrow/channel/650757-PDEs-at-SLMath-2026).
 
 :::class "key-box"
 This takes coordination among researchers, institutes, companies, and funders.
