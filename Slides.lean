@@ -39,6 +39,10 @@ Quite soon! This will be the foundation for rapid progress in mathematics in man
 
 # Autoformalization, 2021 to today
 
+%%%
+state := "untitled"
+%%%
+
 {image "static/images/timeline.svg"}[Autoformalization milestones, 2021 to today]
 
 # AIs and formalization in the research loop

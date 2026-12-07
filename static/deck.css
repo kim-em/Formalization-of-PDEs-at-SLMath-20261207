@@ -172,3 +172,9 @@ body.reveal-viewport {
 /* Links on the blue title and closing slides: a light tint of the rust accent, which reads on
    blue (the accent itself, #a55328, is too dark there). */
 .reveal .slides > section[data-state="title"] a { color: #f5a878; }
+
+/* `state := "untitled"`: the slide keeps its title for navigation and screen readers, but
+   does not show it. */
+.reveal .slides > section[data-state="untitled"] > h2 {
+  position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); margin: 0;
+}
