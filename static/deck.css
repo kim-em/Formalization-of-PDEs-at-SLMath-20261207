@@ -168,3 +168,7 @@ body.reveal-viewport {
   margin: 0;
 }
 .reveal .title-qr p, .reveal .title-qr img { margin: 0; height: 100%; width: 100%; max-height: none; max-width: none; display: block; }
+
+/* Links on the blue title and closing slides: a light tint of the rust accent, which reads on
+   blue (the accent itself, #a55328, is too dark there). */
+.reveal .slides > section[data-state="title"] a { color: #f5a878; }
