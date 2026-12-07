@@ -117,10 +117,10 @@ state := "dense"
 # Tau Ceti
 
 ::::hstack
-[{image "static/images/tauceti-growth.png"}[Chart of Tau Ceti's lines of Lean from June 3 to December 5, reaching 14,380,793.]](https://taucetiproject.org/growth.html#loc)
+[{image "static/images/tauceti-growth.png"}[Chart of Tau Ceti's lines of Lean from June 3 to December 6, reaching 14,794,016.]](https://taucetiproject.org/growth.html#loc)
 
 :::vstack
-Today at 14,000,000 lines of code, 6x the size of Mathlib, and adding "another Mathlib" *every week*.
+Today at 14,800,000 lines of code, 6x the size of Mathlib, and adding "another Mathlib" *every week*.
 
 We think we can grow even faster: the backend systems are now whirring along, and we can pour in more inference.
 :::
@@ -340,6 +340,22 @@ Formal Commons draws on the work of both projects.
 :::class "big-result"
 A comprehensive library mathematicians own and can build on.
 :::
+
+# The [PDE roadmap](https://github.com/TauCetiProject/TauCetiRoadmap/tree/main/TauCetiRoadmap/PDE), formalized in Tau Ceti
+
+%%%
+state := "dense"
+%%%
+
+* *Function spaces:* $`W^{k,p}` for every $`p`, Bessel potential spaces, the Sobolev and Trudinger embeddings; trace, extension, Rellich and Poincaré on Lipschitz domains; Hölder and Campanato spaces.
+* *Harmonic analysis:* maximal functions and Fefferman–Stein, Riesz–Thorin, Calderón–Zygmund, Mihlin–Hörmander, John–Nirenberg, Coifman–Rochberg–Weiss.
+* *Maximum principles and potential theory:* Alexandrov–Bakelman–Pucci, sharp Harnack, Green's functions and Poisson integrals, Perron's method.
+* *Energy methods:* Gårding, the Fredholm alternative, Dirichlet, Neumann and mixed problems and their spectra.
+* *Elliptic regularity:* De Giorgi–Nash–Moser, Meyers, Krylov–Safonov, global $`C^{2,\alpha}` Schauder theory, $`W^{2,p}` theory with VMO coefficients.
+* *Parabolic equations:* Lions and Galerkin existence, the heat semigroup, parabolic Hölder spaces, well-posedness at every order of regularity.
+* *Besov spaces and paraproducts,* on $`\mathbb{R}^n` and on the torus.
+* *Strichartz estimates* for the Schrödinger and wave equations, including the Keel–Tao endpoint, and Knapp's example showing sharpness.
+* *Quasilinear equations:* existence by Leray–Schauder, and $`C^{2,\alpha}` regularity of weak solutions.
 
 # What you can do now
 

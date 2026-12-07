@@ -149,3 +149,6 @@ body.reveal-viewport {
 .reveal .flow-focus-queue svg .flow-queue rect { stroke-width: 5; }
 /* The diagram leaves room for the bullet below it. */
 .reveal .flow-focus + ul { margin-top: 0.8em; }
+
+/* Inline math ($`…`) is a <code class="math"> rendered by KaTeX: no code box, text size. */
+.reveal code.math { background: none; border: 0; padding: 0; font-size: 1em; }
