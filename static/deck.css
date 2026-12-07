@@ -178,3 +178,25 @@ body.reveal-viewport {
 .reveal .slides > section[data-state="untitled"] > h2 {
   position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); margin: 0;
 }
+
+/* Small numbered markers in the right margin of a line, each showing its {evidence} screenshot
+   on hover in a wide panel across the slide (the "/goal" prompt on "Anyone can contribute"). */
+.reveal blockquote > p:has(.margin-evidence) { display: flex; align-items: baseline; }
+.reveal .margin-evidence {
+  margin-left: auto;
+  padding-left: 1em;
+  display: flex;
+  gap: 0.35em;
+  font-size: 0.75em;
+  line-height: 1.6;
+}
+.reveal .margin-evidence .evidence > a { text-decoration: none; color: var(--lean-blue, #0073A3); }
+.reveal .margin-evidence .evidence-crop {
+  top: 28%;
+  left: 3%;
+  right: 3%;
+  width: auto;
+  min-height: 0;
+  z-index: 20;
+}
+.reveal .margin-evidence .evidence-crop img { max-height: 62cqh; }

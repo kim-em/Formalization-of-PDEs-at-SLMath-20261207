@@ -136,7 +136,7 @@ We think we can grow even faster: the backend systems are now whirring along, an
 
 # [Anyone can contribute](https://taucetiproject.org/contribute.html):
 
-> /goal Please formalize X in Tau Ceti.
+> /goal Please formalize X in Tau Ceti.{class "margin-evidence"}[{evidence "newton-kantorovich" "images/evidence/newton-kantorovich.png"}[❶]{evidence "newton-kantorovich-pr" "https://github.com/TauCetiProject/TauCeti/pull/55215"}[❷]]
 
 is usually enough! Your agent will work out how to read the contribution guides, read the roadmaps, open PRs, and respond to review.
 
